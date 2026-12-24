@@ -870,6 +870,16 @@ main button:not(.el2):not(.term):not(.mchip){min-width:44px}
 .tbl a{display:inline-flex;align-items:center;min-height:44px}
 .ch-grid>*,.ch-main,.ch-main>.sub,.lsec{min-width:0;max-width:100%}
 .eq.sm{white-space:normal;line-height:2}
+#hIndex .card .chd .stamp{position:static;flex:none;margin-inline-start:auto;align-self:center;transform:rotate(-7deg);font-size:14px;padding:2px 10px 3px;letter-spacing:.08em}
+#hIndex .card .chd h3{flex:1 1 auto;min-width:0}
+#hIndex .card.here .chd{padding-inline-end:46px}
+.side{position:static}
+.side svg.arrow{right:-40px!important;width:38px;height:34px}
+@media(max-width:900px){.side>p.margin-note:last-child{display:none}}
+.tbl table:not(:has(tr>:nth-child(4))){min-width:0}
+#toast{top:auto;bottom:22px;z-index:50;transform:translate(-50%,10px);max-width:calc(100vw - 32px);text-align:center}
+#toast.on{transform:translate(-50%,0)}
+@media(max-width:760px){.tbl{max-height:none}}
 </style>
 </head>
 <body>
@@ -2559,11 +2569,11 @@ const GCOL={1:'#2E7D6B',2:'#2E7D6B',3:'#2E7D6B',4:'#2E7D6B',5:'#2E7D6B',6:'#2E7D
    :`<span class="hand">סיימתי את כל הנושאים.</span><small>${extra||'&nbsp;'}</small><a class="btn" href="#review">לחזרה <span class="arr" aria-hidden="true">←</span></a>`);
   const note=Object.entries(S.notes).filter(([k,v])=>v&&v.trim()).pop();let ti=0;
   $('#hIndex').innerHTML=`<div class="unit-head"><span class="unit-tab">הנושאים שלי</span><h2>${CH.length} נושאים</h2><span class="hnote">כל מצגת היא נושא אחד, ותתי־הנושאים בפנים</span></div><div class="unit-rule" aria-hidden="true"></div><div class="cards">${CH.map(c=>{
-   const secs=[...document.querySelectorAll('#'+c.tp+' .lsec:not(.quizsec)')],dn=secs.filter(secDone).length,done=tDone(c),v=done?100:Math.round(dn/secs.length*100),here=lc===c;
-   return `<article class="card span3${done?' done':''}" style="--uc:${c.uc}"><span class="tape ${TAPES[ti++%4]}" aria-hidden="true"></span>${here?`<span class="bookmark" aria-hidden="true">${c.id}</span>`:''}${done?'<span class="stamp">סיימתי</span>':''}
-    <div class="chd"><span class="num" style="color:${c.uc}">${c.id}</span><h3><a href="#${c.tp}">${c.t} · ${c.s}</a></h3></div><div class="cbody"><div class="diagram">${(window.VIS||{})[c.id]||''}</div>
+   const secs=[...document.querySelectorAll('#'+c.tp+' .lsec:not(.quizsec)')],dn=secs.filter(secDone).length,done=tDone(c),v=done?100:Math.round(dn/secs.length*100),here=lc===c;const started=here||[...Object.keys(S.qok),...Object.keys(S.mist||{})].some(k=>new RegExp('^[qnp]'+c.id+'-').test(k));
+   return `<article class="card span3${done?' done':''}${here?' here':''}" style="--uc:${c.uc}"><span class="tape ${TAPES[ti++%4]}" aria-hidden="true"></span>${here?`<span class="bookmark" aria-hidden="true">${c.id}</span>`:''}
+    <div class="chd"><span class="num" style="color:${c.uc}">${c.id}</span><h3><a href="#${c.tp}">${c.t} · ${c.s}</a></h3>${done?'<span class="stamp">סיימתי</span>':''}</div><div class="cbody"><div class="diagram">${(window.VIS||{})[c.id]||''}</div>
     <ul class="subtopics">${secs.map((s,i)=>{const isNow=le&&le===s,isD=secDone(s);return `<li class="${isD?'done':''}${isNow?' now':''}"><span class="mark" aria-hidden="true">${isNow?i+1:isD?'✓':''}</span><a href="#${s.id}">${esc(secName(s))}</a>${isNow?'<span class="now-tag">כאן עצרתי</span>':''}</li>`}).join('')}</ul></div>
-    <div class="foot"><div class="progress-label"><span>${done?'סיימתי את הנושא':dn?`סיימתי ${dn} מתוך ${secs.length} תתי־נושאים`:here?'באמצע הנושא':'עוד לא התחלתי'}</span>${v?`<span>${v}%</span>`:''}</div>${track(v)}<a class="open-link" href="#${here?le.id:c.tp}">${here?'להמשיך מכאן':'לפתוח את הנושא'} <span aria-hidden="true">←</span></a></div></article>`}).join('')}${note?`<article class="card span3 remind"><span class="tape t-rose" aria-hidden="true"></span><span class="hand rtxt">תזכורת לעצמי:<br>${esc(note[1].trim().slice(0,220)).replace(/\n/g,'<br>')}</span><div class="foot"><a class="hand rsrc" href="#${CH.find(c=>c.tp===note[0]||c.p.includes(note[0]))?.tp||note[0]}">מתוך ההערות שלי ←</a></div></article>`:''}</div>`};
+    <div class="foot"><div class="progress-label"><span>${done?'סיימתי את הנושא':dn?`סיימתי ${dn} מתוך ${secs.length} תתי־נושאים`:here?'באמצע הנושא':started?'התחלתי':'עוד לא התחלתי'}</span>${v?`<span>${v}%</span>`:''}</div>${track(v)}<a class="open-link" href="#${here?le.id:c.tp}">${here?'להמשיך מכאן':'לפתוח את הנושא'} <span aria-hidden="true">←</span></a></div></article>`}).join('')}${note?`<article class="card span3 remind"><span class="tape t-rose" aria-hidden="true"></span><span class="hand rtxt">תזכורת לעצמי:<br>${esc(note[1].trim().slice(0,220)).replace(/\n/g,'<br>')}</span><div class="foot"><a class="hand rsrc" href="#${CH.find(c=>c.tp===note[0]||c.p.includes(note[0]))?.tp||note[0]}">מתוך ההערות שלי ←</a></div></article>`:''}</div>`};
  const refreshIdx=pid=>{const pg=document.getElementById(pid);if(!pg)return;pg.querySelectorAll('.sub-index a').forEach(a=>{const s=document.getElementById(a.dataset.s);const isNow=S.last===a.dataset.s;a.classList.toggle('done',!!s&&secDone(s)&&!isNow);a.classList.toggle('now',isNow);a.querySelector('.here')?.remove();if(isNow)a.insertAdjacentHTML('beforeend','<span class="here"> — כאן אני</span>')})};
  /* TOC + reading progress */
  const toc=$('#toc'),rp=$('#rprog i');let heads=[];
@@ -2592,7 +2602,7 @@ const GCOL={1:'#2E7D6B',2:'#2E7D6B',3:'#2E7D6B',4:'#2E7D6B',5:'#2E7D6B',6:'#2E7D
  const closeSet=()=>{$('#setPop').hidden=true;$('#setBtn').setAttribute('aria-expanded','false')};addEventListener('hashchange',closeSet);addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#setPop').hidden){closeSet();$('#setBtn').focus()}});
  $('#fsSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.set.fs=+b.dataset.fs;save();applySet();setTimeout(buildToc,50)};
  $('#thSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.set.th=b.dataset.th;save();applySet()};
- const setFocus=v=>{S.set.focus=v;save();applySet();if(v)toast('מצב פוקוס: רק השיעור על המסך. Esc ליציאה');setTimeout(buildToc,50)};
+ const setFocus=v=>{S.set.focus=v;save();applySet();if(v)toast('מצב פוקוס: רק התוכן על המסך. Esc ליציאה');setTimeout(buildToc,50)};
  $('#focusBtn').onclick=()=>setFocus(!S.set.focus);$('#focusExit').onclick=()=>setFocus(false);addEventListener('keydown',e=>{if(e.key==='Escape'&&S.set.focus)setFocus(false)});
  const onShow=()=>{const pg=document.querySelector('.page.act');if(!pg)return;pg._t=Date.now();if(pg.id==='map')renderMap();if(pg.id==='review')renderReview();if(pg.id==='me')renderMe();if(pg.id==='home')renderHome();if(CH.some(c=>c.tp===pg.id)){refreshLesson(pg.id);refreshIdx(pg.id)}if(pg.id==='mistakes')renderMis();hud();buildToc();hlBtn.hidden=true};function onShowRef(){onShow()}
  addEventListener('hashchange',()=>setTimeout(onShow,20));
@@ -2647,7 +2657,7 @@ const GCOL={1:'#2E7D6B',2:'#2E7D6B',3:'#2E7D6B',4:'#2E7D6B',5:'#2E7D6B',6:'#2E7D
    `<line x1="${4+2*7.5+3.5}" y1="26" x2="${4+2*7.5+3.5}" y2="50" stroke="${I}" stroke-width="1.4"/><line x1="${4+7*7.5+3.5}" y1="26" x2="${4+7*7.5+3.5}" y2="50" stroke="${I}" stroke-width="1.4"/><line x1="${4+10*7.5+3.5}" y1="26" x2="${4+10*7.5+3.5}" y2="50" stroke="${I}" stroke-width="1.4"/>`+
    `<text x="${4+2*7.5+3.5}" y="62" text-anchor="middle" font-size="10">לימון</text><text x="${4+7*7.5+3.5}" y="62" text-anchor="middle" font-size="10">מים</text><text x="${4+10*7.5+3.5}" y="74" text-anchor="middle" font-size="10">סבון</text><text x="8" y="20" font-family="Heebo" font-size="10" text-anchor="middle">0</text><text x="112" y="20" font-family="Heebo" font-size="10" text-anchor="middle">14</text><text x="60" y="20" font-family="Heebo" font-size="10" text-anchor="middle">pH 7</text>`),
   6:sv(`<polygon points="44,24 70,24 82,42 70,60 44,60 32,42" fill="#F8E2C4" stroke="${I}" stroke-width="1.4"/><text x="70" y="22" text-anchor="middle" font-family="Heebo" font-size="9" dy="-2">C1</text><circle cx="57" cy="24" r="0"/><text x="44" y="22" text-anchor="middle" font-family="Heebo" font-size="9" dy="-2">O</text><line x1="70" y1="60" x2="78" y2="72" stroke="${I}"/><text x="86" y="78" font-family="Heebo" font-size="9" text-anchor="middle">OH</text><line x1="44" y1="60" x2="36" y2="72" stroke="${I}"/><text x="30" y="78" font-family="Heebo" font-size="9" text-anchor="middle">OH</text><text x="57" y="46" text-anchor="middle">גלוקוז</text>`),
-  7:sv(`<ellipse cx="60" cy="42" rx="52" ry="32" fill="#E6F1C9" stroke="${I}" stroke-width="1.4"/><circle cx="52" cy="40" r="13" fill="#E2DCF4" stroke="${I}"/><circle cx="54" cy="38" r="4" fill="${N}"/><ellipse cx="88" cy="30" rx="11" ry="6" fill="#F6D5CF" stroke="${I}"/><path d="M82 30 q3 -4 6 0 q3 4 6 0" fill="none" stroke="${I}" stroke-width=".8"/><circle cx="28" cy="54" r="5" fill="#F8E2C4" stroke="${I}"/><text x="52" y="66" text-anchor="middle" font-size="10">גרעין</text><text x="96" y="86" text-anchor="middle" font-size="9">מיטוכונדריה</text>`)};
+  7:sv(`<ellipse cx="60" cy="42" rx="52" ry="32" fill="#E6F1C9" stroke="${I}" stroke-width="1.4"/><circle cx="52" cy="40" r="13" fill="#E2DCF4" stroke="${I}"/><circle cx="54" cy="38" r="4" fill="${N}"/><ellipse cx="88" cy="30" rx="11" ry="6" fill="#F6D5CF" stroke="${I}"/><path d="M82 30 q3 -4 6 0 q3 4 6 0" fill="none" stroke="${I}" stroke-width=".8"/><circle cx="28" cy="54" r="5" fill="#F8E2C4" stroke="${I}"/><text x="52" y="66" text-anchor="middle" font-size="10">גרעין</text><text x="84" y="86" text-anchor="middle" font-size="9">מיטוכונדריה</text>`)};
  /* ---- glossary (definitions from course material) ---- */
  const GL={'תמיסה':'תערובת אחידה (הומוגנית) של ממס ומומס. הממס הוא המרכיב העיקרי.','חומצה':'חומר שמתפרק במים ונותן יוני <span class="ion">H<sup>+</sup></span>.','בסיס':'חומר שמתפרק במים ונותן יוני <span class="ion">OH<sup>−</sup></span>.','אקסותרמית':'תגובה שמשחררת חום לסביבה.','אינדיקטור':'חומר שמשנה את צבעו לפי החומציות של התמיסה.'};
  let gp=null;const gClose=()=>{if(gp){gp.remove();gp=null;document.querySelectorAll('.term[aria-expanded=true]').forEach(b=>b.setAttribute('aria-expanded','false'))}};
