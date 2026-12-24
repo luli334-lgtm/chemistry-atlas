@@ -2587,6 +2587,7 @@ const GCOL={1:'#2E7D6B',2:'#2E7D6B',3:'#2E7D6B',4:'#2E7D6B',5:'#2E7D6B',6:'#2E7D
   $$('#fsSeg button').forEach(b=>b.classList.toggle('on',+b.dataset.fs===(S.set.fs||1)));$$('#thSeg button').forEach(b=>b.classList.toggle('on',b.dataset.th===(S.set.th||'light')));for(const k in colCache)delete colCache[k];dispatchEvent(new Event('resize'))};
  $('#setBtn').onclick=e=>{e.stopPropagation();const p=$('#setPop');p.hidden=!p.hidden;$('#setBtn').setAttribute('aria-expanded',!p.hidden)};
  document.addEventListener('click',e=>{if(!e.target.closest('#setPop,#setBtn'))$('#setPop').hidden=true});
+ const closeSet=()=>{$('#setPop').hidden=true;$('#setBtn').setAttribute('aria-expanded','false')};addEventListener('hashchange',closeSet);addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#setPop').hidden){closeSet();$('#setBtn').focus()}});
  $('#fsSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.set.fs=+b.dataset.fs;save();applySet();setTimeout(buildToc,50)};
  $('#thSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.set.th=b.dataset.th;save();applySet()};
  const setFocus=v=>{S.set.focus=v;save();applySet();if(v)toast('מצב פוקוס: רק השיעור על המסך. Esc ליציאה');setTimeout(buildToc,50)};
