@@ -864,7 +864,7 @@ dl.lb dd{margin:0;color:var(--ink)}
 :root[data-theme=dark]{--marker:#5e5020}
 :root[data-theme=dark] .resume .btn{color:#fffdf6;background:#232838}
 .subtopics li:not(.done):not(.now) .mark{font-size:0}
-main button:not(.el2):not(.term){min-height:44px!important}
+main button:not(.el2):not(.term):not(.hs){min-height:44px!important}
 main button:not(.el2):not(.term):not(.mchip){min-width:44px}
 .btnl{display:inline-flex;align-items:center;min-height:44px}
 .tbl a{display:inline-flex;align-items:center;min-height:44px}
@@ -931,6 +931,62 @@ text.k-pen,text.k-red{stroke:none}
 .two>.see,.grid2>.see{grid-column:1/-1}
 .ak .tbl thead th{white-space:normal}
 .ak .fig svg{max-width:500px;margin-inline:auto}
+/* ---- sugars activity ---- */
+.acth{margin:6px 0 14px}.acth p{margin:0 0 6px}
+.act{background:var(--paper2);border:1.5px solid var(--cardb);border-radius:6px 14px 14px 6px;padding:16px 18px}
+.astations{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.astations button{min-height:44px;padding:6px 12px;border:1.5px solid var(--cardb);border-radius:999px;background:var(--paper);font:600 14px var(--sans);color:var(--ink);cursor:pointer}
+.astations button.on{border-color:var(--uc,var(--c6));box-shadow:inset 0 0 0 1.5px var(--uc,var(--c6))}
+.astations button.done::after{content:" ✓";color:var(--teal);font-weight:800}
+.abar{display:flex;align-items:center;gap:12px;margin:4px 0 10px}
+.aline{flex:1;height:8px;border-radius:99px;background:var(--rule,#e6dcc6);overflow:hidden}.aline i{display:block;height:100%;background:var(--uc,var(--c6));transition:width .3s}
+.aprog{font-size:14.5px;color:var(--ink-soft);margin:6px 0}
+.ahead{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;border-bottom:1.5px dashed var(--dash);padding-bottom:8px;margin-bottom:10px}
+.ahead h3{margin:0;font-family:var(--serif);font-size:22px}
+.asl{font-size:13px;font-weight:700;color:var(--ink-soft);border:1.5px solid var(--cardb);border-radius:999px;padding:2px 10px}
+.adone{font-size:13px;font-weight:800;color:var(--teal);border:1.5px solid var(--teal);border-radius:6px;padding:1px 8px;transform:rotate(-4deg)}
+.aq{font-size:17.5px;font-weight:600;margin:6px 0 10px;line-height:1.65}
+.ahint{font-size:14px;color:var(--ink-soft);margin:4px 0 10px}
+.achips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px}
+.achip{min-height:44px;padding:8px 14px;border:1.5px solid var(--cardb);border-radius:10px;background:var(--paper);font:500 15.5px var(--sans);color:var(--ink);cursor:pointer;text-align:start;max-width:100%}
+.achip.sel{border-color:var(--pen-blue);box-shadow:0 0 0 2px var(--pen-blue) inset;background:color-mix(in srgb,var(--pen-blue) 10%,var(--paper))}
+.achip:disabled{cursor:default;opacity:.95;border-style:dashed}
+.abins{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+.abin{min-height:92px;border:2px dashed var(--cardb);border-radius:12px;padding:8px 10px;background:var(--paper);cursor:pointer}
+.abin:focus-visible{outline:3px solid var(--pen-blue)}
+.abin h4{margin:0 0 6px;font-size:15.5px}.abin-in{display:flex;flex-wrap:wrap;gap:6px}.abin-in .achip{font-size:14px;min-height:36px;padding:4px 10px}
+.shake{animation:ashake .4s}@keyframes ashake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+@media(prefers-reduced-motion:reduce){.shake{animation:none}}
+.afb{margin:8px 0;padding:8px 12px;border-radius:10px;background:var(--paper);border:1.5px solid var(--cardb);font-size:15.5px}
+.afb.ok{border-color:var(--teal)}.afb.no{border-color:var(--terra)}
+.aord{margin:6px 0 10px;padding-inline-start:26px}.aord li{padding:6px 0;font-weight:600}
+.asvg{width:100%;height:auto;max-width:520px;display:block;margin:auto;direction:ltr}
+.abtns button,.btns button[data-v]{min-width:120px}
+.ahot{position:relative;max-width:760px;margin:6px auto;border:1.5px solid var(--cardb);border-radius:10px;overflow:hidden;background:#fff}
+.ahot img{display:block;width:100%;height:auto}
+.ahot .hs{position:absolute;border:0;background:transparent;border-radius:50%;cursor:pointer;min-width:0;min-height:0;padding:0}
+.ahot .hs.on{border:3px solid #c0392b;background:rgba(192,57,43,.12)}
+.afound{padding-inline-start:22px}.afound li{margin:6px 0}
+.arng{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:8px 0;font-weight:600}.arng input{flex:1;min-width:200px;min-height:44px;accent-color:var(--pen-blue)}
+.aleg{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;font-size:14.5px;margin:4px 0}.aleg i{display:inline-block;width:14px;height:4px;border-radius:2px;margin-inline-end:6px;vertical-align:middle}
+.aar{cursor:pointer}.aar .aln{stroke:var(--pencil)}.aar.on .aln{stroke:var(--pen-blue)}.aar:focus-visible{outline:none}.aar:focus-visible .aln{stroke:var(--pen-red)}
+.anav{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin-top:16px;border-top:1.5px dashed var(--dash);padding-top:12px}
+.anav button,.act .btns button,.aself button{min-height:44px;padding:8px 16px;border:1.5px solid var(--ink);border-radius:10px;background:var(--paper);font:700 15px var(--sans);color:var(--ink);cursor:pointer}
+.anav button.pri,.act .btns button.pri{background:var(--ink);color:var(--paper)}
+.anav button:disabled{opacity:.45;cursor:default}
+.aopen{padding-inline-start:24px}.aopen>li{margin:0 0 18px}.aopen p{margin:0 0 6px}
+.aopen textarea{width:100%;box-sizing:border-box;border:1.5px dashed var(--cardb);border-radius:8px;background:var(--paper);color:var(--ink);font:15px var(--sans);padding:8px;min-height:44px}
+.aans{border-inline-start:3px solid var(--teal);padding:4px 12px;margin:8px 0;background:var(--paper)}
+.aself{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:6px}.aself button.on{background:var(--ink);color:var(--paper)}
+.eqx{display:inline-block;unicode-bidi:isolate}
+.asub{margin-top:12px;border-top:1.5px dashed var(--dash);padding-top:6px}
+@media(max-width:600px){.act{padding:12px 10px}.anav button{flex:1 1 40%}.astations button{font-size:13px}}
+#act .ahot button.hs{all:unset;position:absolute;border-radius:50%;cursor:pointer;box-sizing:border-box}
+#act .ahot button.hs:focus-visible{outline:3px solid var(--pen-blue)}
+#act .ahot button.hs.hit{border:3px solid #c0392b;background:rgba(192,57,43,.14)}
+.ltrn{unicode-bidi:isolate;direction:ltr;display:inline-block}
+@media(max-width:760px){.astations{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}.astations button{flex:none;white-space:nowrap}}
+#act .ahot button.hs{transform:translate(-50%,-50%);min-height:44px}
 </style>
 </head>
 <body>
@@ -988,6 +1044,7 @@ text.k-pen,text.k-red{stroke:none}
   <a href="#s-digest" class="sh">עיכול ושימושי הגלוקוז</a>
   <a href="#s-hormones" class="sh">הורמונים ורמת הסוכר</a>
   <a href="#s-energy" class="sh">אספקת אנרגיה לתאים</a>
+  <a href="#s-act" class="sh">פעילות: כל מצגת הסוכרים</a>
  </div>
  <div class="unit" data-ch="7" style="--tc:var(--topic-2)"><h4>מבנה התא</h4>
   <a href="#topic-7" class="chl"><span class="cn">7</span>מבנה התא</a>
@@ -1696,6 +1753,10 @@ text.k-pen,text.k-red{stroke:none}
  <h3>ניצול סוכרים, שומנים וחלבונים</h3>
  <div class="fig auto"><svg id="mixSvg" viewBox="0 0 800 330"></svg></div>
 </div>
+<div class="lsec" id="s-act"><h2 class="lh"><span>7</span>פעילות: כל מצגת הסוכרים</h2>
+ <div class="acth"><p>פעילות אחת שעוברת על כל המצגת לפי הסדר, משקף 1 ועד דף התרגול ומפתח התשובות (שקפים 51–52). בכל צעד יש משימה אחת קצרה: למיין, לסדר, לבחור, ללחוץ על הציור או לגרור מחוון. ליד כל צעד כתוב מאיזה שקף הוא לקוח.</p><span class="akmine">הפעילות נבנתה על ידי Claude משתי המצגות · ממתינה לאישור</span></div>
+ <div class="act" id="act"></div>
+</div>
 </div>
 </div></div><div class="wrap pager"></div></section>
 
@@ -1766,6 +1827,7 @@ text.k-pen,text.k-red{stroke:none}
 
 
 <!-- ================= עזר ================= -->
+
 <section class="band page" id="ref-ptable"><div class="wrap">
  <h2>הטבלה המחזורית</h2>
  <p class="muted">בכל משבצת: סמל ומספר אטומי. לחיצה (או Enter) פותחת את פרטי היסוד. הסמלים תואמים לטבלה העדכנית של IUPAC, כולל יסודות 104–118.</p>
@@ -3184,8 +3246,217 @@ function place(id,txt){let el=id==='pt'?document.getElementById('ptS'):document.
  const p=document.createElement('p');p.className='see';
  p.innerHTML='<b>מה רואים כאן?</b> '+txt+' <span class="seemine">הסבר של Claude · ממתין לאישור</span>';
  c.parentElement.insertBefore(p,c)}
-function init(){for(const k in SEE)place(k,SEE[k])}
+function init(){for(const k in SEE)place(k,SEE[k]);document.querySelectorAll('.ak,.see').forEach(el=>{const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);const L=[];while(w.nextNode()){const n=w.currentNode;if(/\d\s*–\s*\d/.test(n.data)&&!n.parentElement.closest('svg,.ltrn'))L.push(n)}L.forEach(n=>{const sp=document.createElement('span');sp.innerHTML=n.data.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/(\d+)\s*–\s*(\d+)/g,'<span class="ltrn">$1–$2</span>');n.replaceWith(...sp.childNodes)})})}
 init();
+})();
+</script>
+<script>
+/* ===================== Sugars: full-presentation interactive activity ===================== */
+(()=>{
+const root=document.getElementById('act');if(!root)return;
+const A=()=>window.ATL;
+const esc=s=>String(s);
+const shuf=(a,seed)=>{a=a.slice();let s=seed||7;for(let i=a.length-1;i>0;i--){s=(s*9301+49297)%233280;const j=Math.floor(s/233280*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const T=(x,y,t,c='k-ink',a='middle',s=16,w=400)=>{if(/[\u0590-\u05FF]/.test(t))t='\u2067'+t+'\u2069';return `<text x="${x}" y="${y}" class="${c}" text-anchor="${a}" font-size="${s}" font-weight="${w}">${t}</text>`};
+const DEF=`<defs><marker id="acArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" class="k-penf"/></marker></defs>`;
+
+/* ---------- content (from both copies of the sugars presentation) ---------- */
+const ST=[
+{t:'מה זה סוכר',sl:'שקף 1',steps:[
+ {id:'a1',type:'sort',q:'מיינו כל קבוצה לשם שלה. שקף 1: "סוכר – שלד פחמני רב־כהל, בעל קבוצות אלדהידיות או קטוניות".',buckets:['כהל (קבוצת הידרוקסיל)','אלדהיד','קטון'],
+  items:[['O–H שתלוי על פחמן',0,'זו קבוצת ההידרוקסיל, והיא מה שהופך את השלד ל"רב־כהל".'],['C=O בקצה השרשרת',1,'קרבוניל בקצה השרשרת הוא אלדהיד.'],['C=O באמצע השרשרת',2,'קרבוניל באמצע, בין שני פחמנים, הוא קטון.'],['C–C–H עם O בקשר כפול',1,'בשקף האלדהיד מצויר C–C–H: הפחמן שבקצה מחובר ל־H ול־O בקשר כפול.'],['C–C–C עם O בקשר כפול על הפחמן האמצעי',2,'בשקף הקטון מצויר C–C–C, וה־O בקשר כפול נמצא על הפחמן שבאמצע.']]},
+ {id:'a2',type:'mcq',q:'בשקף 1 יש שאלה: "מה מסמלים הקווים האלו?" (הקווים בין האטומים בציור).',o:[['קשרים בין האטומים: קו אחד הוא קשר יחיד, ושני קווים הם קשר כפול',''],['מטען חשמלי: כל קו הוא מטען שלילי אחד שעל האטום',' מטען מסמנים ב־+ או ב־−, לא בקווים בין אטומים.'],['כמות: כל קו מסמן עוד מולקולת סוכר בשרשרת','מספר מולקולות כותבים במספר לפני הנוסחה, לא בקווים.'],['תנועה: הקו מראה לאן האטום זז בתגובה','בציור מבנה הקווים לא מראים תנועה, רק חיבורים.']],a:0,ex:'כל קו הוא קשר. ב־C=O יש שני קווים, כלומר קשר כפול.'}]},
+{t:'חד־סוכרים',sl:'שקפים 2–3',steps:[
+ {id:'a3',type:'sort',q:'שקף 3 מראה את שלושת החד־סוכרים. מיינו: למי יש אלדהיד (C=O בקצה) ולמי יש קטון (C=O באמצע)?',buckets:['אלדהיד','קטון'],items:[['גלוקוז',0,'ב־C1 של גלוקוז יש C=O בקצה, כלומר אלדהיד.'],['גלקטוז',0,'גם בגלקטוז יש C=O ב־C1. הוא שונה מגלוקוז רק בסידור המרחבי ב־C4.'],['פרוקטוז',1,'בפרוקטוז ה־C=O נמצא ב־C2, באמצע השרשרת, ולכן זה קטון.']]},
+ {id:'a4',type:'mcq',q:'שאלה 5 מהמצגת (עותק חדש, שקף 24): מהו ההבדל העיקרי בין גלוקוז, גלקטוז ופרוקטוז כפי שמוצג בחלוקת החד־סוכרים?',o:[['גלוקוז ופרוקטוז הם רב־סוכרים, וגלקטוז הוא דו־סוכר','שלושתם חד־סוכרים, כלומר סוכרים פשוטים.'],['גלוקוז וגלקטוז הם אלדהידים (בעלי קבוצה אלדהידית), ואילו פרוקטוז הוא קטון (בעל קבוצה קטונית)',''],['רק פרוקטוז מכיל אטומי פחמן, ואילו גלוקוז וגלקטוז מכילים חנקן','בסוכרים אין חנקן בכלל, ובכולם יש פחמן.'],['גלקטוז הוא סוכר בעל 4 פחמנים בלבד, ואילו גלוקוז ופרוקטוז בעלי 8 פחמנים','לשלושתם יש 6 פחמנים. 4–8 זה הטווח של כל הסוכרים, לא של סוכר אחד.']],a:1,ex:'לשלושתם 6 פחמנים. גלוקוז וגלקטוז הם אלדהידים, ופרוקטוז הוא קטון.'}]},
+{t:'סגירת הטבעת',sl:'שקפים 4–6',steps:[
+ {id:'a5',type:'order',q:'שקף 4: "השרשרת של הסוכר הפשוט נסגרת לטבעת". לחצו על השלבים לפי הסדר.',items:['שרשרת פתוחה (היטל פישר)','התקפלות מרחבית','סגירת הטבעת (מבנה טבעתי)'],ex:'השרשרת הישרה מתקפלת, והקצה שלה (C1) מתחבר לחמצן של C5. כך נוצרת טבעת.'},
+ {id:'a6',type:'ab',q:'שקף 5: "שתי אפשרויות להידרוקסיל בעמדה מס\' 1". בכל טבעת, האם זו צורת α או β?',rounds:[0,1,1,0],ex:'α: ה־OH על C1 למטה. β: ה־OH על C1 למעלה.'}]},
+{t:'דו־סוכרים',sl:'שקף 7',steps:[
+ {id:'a7',type:'pick',q:'שני חד־סוכרים מתחברים, ויוצאת מולקולת מים. בחרו את שני החד־סוכרים שמהם בנוי כל דו־סוכר.',chips:['גלוקוז','גלקטוז','פרוקטוז'],rounds:[{t:'סוכרוז',a:[0,2],eq:'סוכרוז + H₂O ← גלוקוז + פרוקטוז'},{t:'לקטוז',a:[0,1],eq:'לקטוז + H₂O ← גלוקוז + גלקטוז'}],ex:'תגובת הפירוק היא ההפך: מוסיפים H₂O והדו־סוכר נפרד לשני חד־סוכרים.'},
+ {id:'a8',type:'sort',q:'התאימו כל סוכר לשם המוכר שלו (שקף 7).',buckets:['גלוקוז','גלקטוז','פרוקטוז','לקטוז'],items:[['סוכר ענבים',0],['מרכיב את סוכר החלב',1],['סוכר הפירות',2],['סוכר החלב',3]]},
+ {id:'a9',type:'mcq',q:'שאלה 3 מהמצגת: איזה זוג מתאר נכונה את תוצרי הפירוק של הדו־סוכרים הבאים?',o:[['סוכרוז: גלוקוז + גלקטוז; לקטוז: גלוקוז + פרוקטוז','החליפו ביניהם: גלקטוז שייך ללקטוז, ופרוקטוז שייך לסוכרוז.'],['סוכרוז: גלוקוז + גלוקוז; לקטוז: פרוקטוז + גלקטוז','גלוקוז + גלוקוז הם מלטוז או צלוביוז, לא סוכרוז.'],['סוכרוז: גלוקוז + פרוקטוז; לקטוז: גלוקוז + גלקטוז',''],['סוכרוז: פרוקטוז + גלקטוז; לקטוז: גלוקוז + גלוקוז','בשני הדו־סוכרים יש גלוקוז. לסוכרוז מצטרף פרוקטוז, וללקטוז גלקטוז.']],a:2,ex:'סוכרוז = גלוקוז + פרוקטוז. לקטוז = גלוקוז + גלקטוז.'}]},
+{t:'מצאו את הטעויות',sl:'שקף 8 (עותק חדש)',steps:[
+ {id:'a10',type:'hot',q:'שקף 8: "מצאו את הטעויות בתמונה". לחצו על המקומות בציור שבהם יש טעות. יש 3 סוגי טעויות.',img:'img/sug-s8.jpg',W:980,H:745,
+  spots:[{g:0,x:230,y:105,r:30},{g:0,x:705,y:103,r:30},{g:0,x:290,y:510,r:30},{g:0,x:645,y:487,r:30},{g:1,x:135,y:70,r:62},{g:1,x:195,y:440,r:62},{g:2,x:630,y:65,r:62}],
+  groups:['האטום הכחול בתוך הטבעת: כחול הוא הצבע של חנקן. בטבעת של סוכר יש במקום הזה חמצן (O), ובסוכרים אין חנקן בכלל.','בעיגול: על החמצן מצוירים שני מימנים, והוא גם מחובר לפחמן. לחמצן יש רק 2 קשרים, ולכן צריך להיות כאן OH אחד (הקבוצה CH₂OH).','בעיגול: הפחמן שמחוץ לטבעת מסומן 5, אבל הוא פחמן 6 (כמו בטבעת השנייה). C5 הוא הפחמן שבתוך הטבעת, ליד החמצן. זה התיוג הלא אחיד של הפחמנים.'],ex:'מפתח התשובות מזכיר גם תוויות באנגלית ליד העברית ("β-Glucose").'}]},
+{t:'רב־סוכרים',sl:'שקפים 9–18',steps:[
+ {id:'a11',type:'sort',q:'מיינו כל משפט לרב־סוכר שלו (שקף 14).',buckets:['גליקוגן','עמילן','צלולוז'],items:[['צורת אחסון הגלוקוז בתא החי',0],['צורת אחסון הגלוקוז בצמחים',1],['מרכיב עיקרי בדופן תא הצמח',2],['α1-4 עם הסתעפויות של α1-6',0,'לגליקוגן יש יותר הסתעפויות מלעמילן.'],['α1-4 עם פחות הסתעפויות של α1-6',1],['β1-4, בלי הסתעפויות',2],['בנוי מעמילוז ועמילופקטין',1,'שקף 16: amylose ו־amylopectin הן שתי הצורות של עמילן.'],['סיבים בדופן התא, מפולימרים של β־גלוקוז',2,'שקף 17: Cellulose fibrils, polymers of beta glucose.']]},
+ {id:'a12',type:'mcq',q:'שאלה 2 מהמצגת: מה מאפיין את ההבדל המבני העיקרי בין גליקוגן ועמילן לבין צלולוז?',o:[['גליקוגן ועמילן בנויים מחומצות אמינו, ואילו צלולוז בנוי מגלוקוז','שלושתם בנויים מגלוקוז. חומצות אמינו בונות חלבונים.'],['גליקוגן ועמילן מבוססים בעיקר על קשרי אלפא 1-4 (והסתעפויות אלפא 1-6), ואילו צלולוז בנוי מקשרי בטא 1-4',''],['גליקוגן הוא דו־סוכר, ואילו עמילן וצלולוז הם חד־סוכרים','שלושתם רב־סוכרים: שרשראות ארוכות.'],['צלולוז הוא רב־סוכר של אגירה בבעלי חיים, ואילו גליקוגן הוא רכיב דופן בתא הצמחי','הפוך: גליקוגן אוגר בבעלי חיים, וצלולוז נמצא בדופן תא הצמח.']],a:1,ex:'שקף 9: ההבדלים ביניהם הם מיקום הקשר ואוריינטציית הקשר.'},
+ {id:'a13',type:'mcq',q:'שקף 15: מה נותנות ההסתעפויות (Branching) לעמילן ולגליקוגן?',o:[['מבנה קומפקטי: גרגירי אחסון של גלוקוז לאנרגיה',''],['מבנה ישר וחזק: סיבים לבניית דופן התא','סיבים ישרים הם של צלולוז, שאין לו הסתעפויות.'],['מבנה מסיס: הסוכר נשאר חופשי בדם','ההסתעפות שייכת לצורת האחסון, לא לסוכר החופשי בדם.'],['מבנה פתוח: השרשרת נפתחת לחד־סוכרים','הסתעפות לא מפרקת את השרשרת. היא מוסיפה לה ענפים.']],a:0,ex:'ההסתעפויות יוצאות מההידרוקסיל של פחמן 6 (α1-6), והן הופכות את המבנה לקומפקטי.'}]},
+{t:'מונחי תזונה',sl:'שקפים 19–21',steps:[
+ {id:'a14',type:'sort',q:'התאימו כל מונח להגדרה שלו (שקף 19).',buckets:['פחמימות','פחמימות פשוטות','פחמימות מורכבות','סוכר מזוקק / לבן','מולסה'],items:[['שם כולל לכל הסוכרים',0],['בעבר: חד ודו־סוכרים. היום, מורכב יותר',1],['רב־סוכרים',2],['סוכר הקנה בעיבוד הנפוץ',3],['תרכיז סמיך וכהה מעיבוד קנה הסוכר, עם ויטמינים ומינרלים',4]]},
+ {id:'a15',type:'sort',q:'שקף 21: "מקור הפחמימה חשוב הרבה יותר מהחלוקה ל\'פשוטות מול מורכבות\'". מיינו את המקורות.',buckets:['מקור מומלץ','מקור פחות מומלץ'],items:[['דגנים מלאים',0],['קטניות',0],['ירקות ופירות שלמים',0],['סוכרים מוספים',1],['קמח לבן',1]]},
+ {id:'a16',type:'mcq',q:'שאלה 4 מהמצגת: באיזו קבוצה כל הפריטים נכללים תחת המונח התזונתי "פחמימות פשוטות" (במובנו המצוי במצגת)?',o:[['גליקוגן, עמילן וצלולוז','אלה רב־סוכרים, כלומר פחמימות מורכבות.'],['חד־סוכרים ודו־סוכרים',''],['סיבים תזונתיים וגליקוגן','סיבים וגליקוגן הם רב־סוכרים.'],['עמילופקטין וגלוקוז פולימרי','עמילופקטין הוא חלק מעמילן, רב־סוכר.']],a:1,ex:'שקף 19: פחמימות פשוטות הן, לפי החלוקה של פעם, חד ודו־סוכרים.'},
+ {id:'a17',type:'mcq',q:'שאלה 1 מהמצגת: איזו מבין הקבוצות הבאות מציגה סיווג תקין של חד־סוכרים, דו־סוכרים ורב־סוכרים?',o:[['חד־סוכר: סוכרוז | דו־סוכר: גלוקוז | רב־סוכר: לקטוז','סוכרוז ולקטוז הם דו־סוכרים, וגלוקוז הוא חד־סוכר.'],['חד־סוכר: פרוקטוז | דו־סוכר: לקטוז | רב־סוכר: גליקוגן',''],['חד־סוכר: עמילן | דו־סוכר: גלקטוז | רב־סוכר: סוכרוז','עמילן הוא רב־סוכר, גלקטוז חד־סוכר וסוכרוז דו־סוכר.'],['חד־סוכר: צלולוז | דו־סוכר: גליקוגן | רב־סוכר: גלוקוז','צלולוז וגליקוגן הם רב־סוכרים, וגלוקוז הוא חד־סוכר.']],a:1,ex:'פרוקטוז = חד־סוכר, לקטוז = דו־סוכר, גליקוגן = רב־סוכר.'}]},
+{t:'סיבים תזונתיים',sl:'שקפים 22–23',steps:[
+ {id:'a18',type:'sort',q:'מיינו לפי שקף 23. שימו לב: בעותק החדש "סופחי מלחי מרה" כתוב תחת הסיבים המותססים.',buckets:['מותססים במעי הגס (לרוב מסיסים)','לא מותססים (לרוב לא מסיסים)'],items:[['פלורה טבעית',0],['אספקת חומצות שומן מסוימות',0],['סופחי מלחי מרה',0,'כך בעותק החדש. בעותק הישן הפסקה נקטעת לפני כן.'],['מגדילי נפח',1],['מרככי צואה',1]]},
+ {id:'a19',type:'mcq',q:'שקף 22: למה צלולוז לא נעכל בקיבה, בתריסריון ובמעי הדק?',o:[['האנזימים שמופרשים שם לא מפרקים אותו (לאדם אין אנזים לקשר β1-4)',''],['הוא נספג לדם לפני שהוא מגיע לקיבה','רב־סוכר לא נספג לדם. רק חד־סוכרים נספגים.'],['הוא מתפרק כבר בפה על ידי הרוק','הרוק מתחיל לפרק עמילן, לא צלולוז.'],['הוא בנוי מחומצות אמינו ולא מגלוקוז','צלולוז בנוי מגלוקוז, בקשרי β1-4.']],a:0,ex:'סיבים תזונתיים הם פחמימות צמחיות שהאנזימים של מערכת העיכול העליונה לא מפרקים. דוגמה: צלולוז.'}]},
+{t:'עיכול ושימושי הגלוקוז',sl:'שקפים 25–27',steps:[
+ {id:'a20',type:'order',q:'שקף 25: לחצו על שלבי עיכול הפחמימות לפי הסדר.',items:['הפירוק מתחיל בפה, על ידי אנזימים ברוק','ממשיך לאורך מערכת העיכול עד פירוק מלא לחד־סוכרים','החד־סוכר העיקרי שנוצר הוא גלוקוז','החד־סוכר עובר לכבד'],ex:'במפתח התשובות: האנזים ברוק הוא עמילאז רוקי, והגלוקוז עובר לכבד דרך מערכת השער.'},
+ {id:'a21',type:'sort',q:'שקף 27: התאימו לכל שימוש של הגלוקוז את המטרה שלו.',buckets:['אספקת אנרגיה','אחסון בכבד כגליקוגן','אחסון בשריר כגליקוגן','הפיכה לשומן'],items:[['לרקמות השונות',0],['לוויסות רמת הסוכר בדם',1],['אנרגיה זמינה לשריר עצמו',2],['אגירה לטווח ארוך',3]]}]},
+{t:'רמת הסוכר בדם',sl:'שקפים 28–32',steps:[
+ {id:'a22',type:'liver',q:'שקף 29 מראה את הכבד מווסת את הסוכר בדם. בחרו מצב, ובחרו לאן הגלוקוז זז.',ex:'רמה גבוהה: הכבד מכניס גלוקוז ובונה גליקוגן, והסוכר בדם יורד. רמה נמוכה: הכבד מפרק גליקוגן ומוציא גלוקוז, והסוכר בדם עולה.'},
+ {id:'a23',type:'fast',q:'שקף 30: "גליקוגן – מאגרים לטווח קצר". גררו את המחוון לפי שעות הצום, וראו מה קורה למאגרים בכבד.',sub:{q:'מה קורה כשמאגרי הגליקוגן בכבד מתכלים (12–24 שעות צום)?',o:[['רמת הסוכר בדם יורדת, ומופעלים מנגנוני פיצוי',''],['רמת הסוכר בדם עולה, ומופרש עוד אינסולין','בלי מאגרים, הסוכר בדם יורד. אינסולין מופרש כשהסוכר גבוה.'],['המוח עובר לאגור גליקוגן משלו','במוח אין מאגרי גליקוגן בכלל (שקף 28).'],['השריר שולח את הגליקוגן שלו לדם','הגליקוגן של השריר לא עובר לדם (שקף 31).']],a:0,ex:'מנגנון הפיצוי העיקרי הוא גלוקוניאוגנזה: ייצור גלוקוז מחומרים לא סוכריים.'}},
+ {id:'a24',type:'sort',q:'שקפים 31–32: מה מכניס גלוקוז לדם, ומה לא?',buckets:['מקור לגלוקוז בדם','לא מקור לגלוקוז בדם'],items:[['סוכרים שנספגו ממערכת העיכול',0],['פירוק גליקוגן בכבד',0,'מהכבד הגלוקוז עובר לדם ולמוח.'],['גלוקוניאוגנזה (מגליצרול, חומצות אמינו וחומצות ממעגלי האנרגיה)',0],['פירוק גליקוגן בשריר',1,'שקף 31: בשריר הגלוקוז אינו עובר לדם.']]}]},
+{t:'מפת החיצים',sl:'שקפים 33, 42, 44',steps:[
+ {id:'a25',type:'arrows',q:'שקף 33 שואל: "מה מסמלים הצבעים של החיצים?" בכל מצב, לחצו על החיצים (התהליכים) שפועלים בו, ואז על "בדיקה".',rounds:[{t:'שובע · רמת סוכר גבוהה · מופרש אינסולין',a:['gs','gl']},{t:'רעב · רמת סוכר נמוכה · מופרש גלוקגון',a:['gy','gn']},{t:'מאמץ · אדרנלין (שקף 44: "סמנו בירוק")',a:['gy','gl']}],ex:'בשקף, החיצים הכחולים הם של שובע (גליקוגנסיס ומעגלי הפקת האנרגיה), והאדומים של רעב ומאמץ (גליקוגנוליזיס וגלוקוניאוגנזה). אדרנלין מפרק גליקוגן בשריר ומזרז גליקוליזה בשריר.'}]},
+{t:'אינסולין וסוכרת',sl:'שקפים 34–38',steps:[
+ {id:'a26',type:'order',q:'שקף 35, "הפרשת אינסולין": לחצו על השלבים לפי הסדר.',items:['אדם שבע','רמת הגלוקוז בדם עולה','גלוקוז נקשר לתאי β','תאי β מפרישים אינסולין','רמת הגלוקוז בדם יורדת','רמת הקישור יורדת, והפרשת האינסולין יורדת'],ex:'זה מנגנון של משוב: הגלוקוז עצמו מדליק את הפרשת האינסולין, והירידה שלו מכבה אותה.'},
+ {id:'a27',type:'graph',g:'snack',q:'שקף 36: "אינסולין מוריד את רמת הסוכרים והשומנים בדם" (בהערות: אחרי אכילת חטיף מתוק). גררו את המחוון לאורך הזמן.',sub:{q:'לפי הגרף, מה קורה קודם?',o:[['הגלוקוז מגיע לשיא, ואחריו האינסולין',''],['האינסולין מגיע לשיא, ואחריו הגלוקוז','האינסולין מגיב לגלוקוז, ולכן הוא מגיע לשיא אחריו.'],['שניהם יורדים מיד אחרי האוכל','אחרי האוכל שניהם עולים קודם.'],['הגלוקוז לא משתנה, ורק האינסולין עולה','הגלוקוז עולה בחדות אחרי חטיף מתוק.']],a:0,ex:'הגלוקוז עולה, האינסולין מגיב ועולה, ואז הגלוקוז יורד חזרה, ואפילו קצת מתחת לרמה התקינה, לפני שהוא מתייצב.'}},
+ {id:'a28',type:'sort',q:'מיינו כל השפעה להורמון שלה (שקפים 34, 40, 43).',buckets:['אינסולין','גלוקגון','אדרנלין'],items:[['מאפשר כניסת גלוקוז לתא',0],['מזרז גליקוליזה ובניית גליקוגן',0],['מעכב יצירת גלוקגון',0],['מעכב גליקוליזה בכבד',1],['מזרז גלוקוניאוגנזה בכבד',1],['מזרז פירוק גליקוגן, בעיקר בכבד',1],['מזרז פירוק גליקוגן בשריר ומעכב את הבנייה',2],['מעכב אינסולין ומזרז גלוקגון',2],['מזרז גליקוליזה בשריר בלבד',2]]},
+ {id:'a29',type:'sort',q:'שקף 37 והערות המרצה: מיינו לסוכרת סוג 1 או סוג 2.',buckets:['סוכרת סוג 1','סוכרת סוג 2'],items:[['אין אינסולין',0],['שטף הגלוקוז לתא נשאר קטן, בלי קשר לריכוז הגלוקוז בחוץ',0],['מתחילים ישר בזריקות אינסולין',0],['האינסולין קיים, אבל לא מפעיל את המנגנון',1],['חוסר רגישות לאינסולין',1],['קודם ממליצים על אורח חיים בריא (אימונים ותזונה)',1],['עם השנים אפשר להידרדר למצב שבו תאי הלבלב נהרסים',1]]},
+ {id:'a30',type:'mcq',q:'הערות המרצה לשקף 37: למה בסוכרת סוג 1 נותנים אינסולין בזריקה ולא בבליעה?',o:[['אינסולין הוא חלבון, ומערכת העיכול מפרקת חלבונים לחומצות אמינו',''],['אינסולין הוא סוכר, ומערכת העיכול הופכת אותו לגליקוגן','אינסולין הוא חלבון, לא סוכר.'],['בבליעה האינסולין מגיע ישר למוח ולא לדם','בבליעה הוא מתפרק עוד לפני שהוא נספג.'],['בבליעה הוא מעלה את רמת הסוכר בדם','הבעיה היא שהוא מתפרק, לא שהוא מעלה סוכר.']],a:0,ex:'שקף 34: האינסולין "מפורק במע\' העיכול". בזריקה הוא מגיע ישירות לדם.'},
+ {id:'a31',type:'sort',q:'שקף 38 (עותק חדש): זריקות ההרזיה התחילו כתרופה לסוכרת 2. איפה כל פעולה של אנלוגים של GLP-1 קורית?',buckets:['בלבלב','במערכת העצבים ובמערכת העיכול'],items:[['מגבירים הפרשת אינסולין',0],['מדכאים גלוקגון',0],['מגבירים שובע',1],['מאטים התרוקנות קיבה',1],['מפחיתים תיאבון (המנגנון המרכזי להרזיה)',1]],ex:'בהערות: אנלוגים הם חומרים שעושים את אותה הפעולה. התרופה חדשה יחסית, ועוד צריך לחקור אותה.'}]},
+{t:'מאמץ',sl:'שקפים 40–46',steps:[
+ {id:'a32',type:'graph',g:'ex',q:'שקפים 41 ו־45: השינוי בהורמונים בזמן מאמץ תת־מרבי. בחרו הורמון וגררו את המחוון לאורך דקות המאמץ.',sub:{q:'מה קורה לגלוקגון, לאפינפרין ולנוראפינפרין במהלך המאמץ?',o:[['כולם עולים, ונוראפינפרין עולה הכי הרבה',''],['כולם יורדים, כי השריר צורך אותם','בגרפים כל הקווים עולים עם הזמן.'],['גלוקגון יורד, ואפינפרין עולה','גם הגלוקגון עולה, ביותר מ־60%.'],['הם לא משתנים במאמץ קצר','כבר אחרי 20 דקות רואים עלייה גדולה.']],a:0,ex:'כל ההורמונים האלה מעלים סוכר בדם. כך הגוף מונע ירידה של הסוכר בזמן פעילות.'}},
+ {id:'a33',type:'mcq',q:'הערות המרצה לשקף 43: מה המטרה של האיזון ההורמונלי בזמן פעילות גופנית?',o:[['למנוע ירידה של הסוכר בדם, כי המוח תלוי בו',''],['להוריד את הסוכר בדם כמה שיותר מהר','בפעילות הסוכר בדם נוטה לרדת, והמטרה היא לעצור את זה.'],['לבנות כמה שיותר גליקוגן בשריר','במאמץ אדרנלין מעכב את בניית הגליקוגן.'],['להגביר את הפרשת האינסולין','במאמץ האינסולין מעוכב.']],a:0,ex:'בהערות: ויסות רמת הסוכר בדם הוא קודם כל עבור המוח. כשיש סוכר בשריר, הוא לוקח פחות מהדם.'},
+ {id:'a34',type:'order',q:'שקף 46: "אם אינסולין מעוכב בתנאי מאמץ, מה חסר, ומהו הפיצוי?" לחצו לפי הסדר.',items:['במאמץ האינסולין מעוכב','פחות נשאי גלוקוז מגיעים לממברנה','בתגובה למאמץ עולה מספר הקולטנים ויכולת הקישור לאינסולין','די בכמות קטנה של אינסולין','מספיק גלוקוז נכנס לתא'],ex:'זה ה־Insulin-like effect of exercise. בהערות: לכן רופא ימליץ לחולה סוכרת להתחיל לעשות ספורט, כי זה מגביר את הרגישות לאינסולין.'}]},
+{t:'דף התרגול',sl:'שקפים 51–52 (עותק חדש)',steps:[
+ {id:'a35',type:'open',q:'13 שאלות החזרה מדף התרגול. לכל שאלה: עונים בראש או כותבים בתיבה, ואז פותחים את התשובה ממפתח התשובות ומסמנים כמה ידעתי.',items:[
+  ['הגדרות וקבוצות פונקציונליות: הגדירי מהו חד־סוכר, וצייני אילו קבוצות כימיות מאפיינות סוכרים (הידרוקסיל, אלדהיד, קטון). הסבירי מה ההבדל בין גלוקוז, גלקטוז ופרוקטוז.','ak-1'],
+  ['סגירת טבעת ואנומרים: תארי בקצרה את המעבר משרשרת פתוחה (היטל פישר) למבנה טבעתי. מה ההבדל בין צורת אלפא לבטא של גלוקוז בפחמן האנומרי (C1)?','ak-2'],
+  ['דו־סוכרים וקשר גליקוזידי: איזו מולקולה משתחררת בעת יצירת קשר גליקוזידי בין שני חד־סוכרים? צייני ממה מורכבים סוכרוז ולקטוז.','ak-3'],
+  ['רב־סוכרים: השווי בין גליקוגן, עמילן וצלולוז מבחינת יחידת המבנה, סוגי הקשרים, מידת ההסתעפות והתפקיד הביולוגי.','ak-4'],
+  ['איתור אי־דיוקים במצגת: צייני לפחות שתי טעויות או אי־דיוקים שמופיעים בשקפים.','ak-5'],
+  ['עיכול פחמימות: היכן מתחיל פירוק הפחמימות במערכת העיכול, מהו החד־סוכר העיקרי שנוצר, ולאן הוא מועבר?','ak-6'],
+  ['מקור לעומת חלוקה היסטורית: מדוע מבחינה בריאותית מקור הפחמימה חשוב יותר מהחלוקה ל"פשוטות מול מורכבות"? תני דוגמאות לקבוצות מזון מכל צד.','ak-7'],
+  ['סיבים תזונתיים: מדוע צלולוז אינו מתפרק במערכת העיכול העליונה של האדם? מה ההבדל התפקודי בין סיבים מסיסים (מותססים) לסיבים בלתי מסיסים?','ak-8'],
+  ['שימושי הגלוקוז ומאגרים: מני ארבעה שימושים עיקריים של גלוקוז בגוף. מדוע גליקוגן בכבד חיוני לוויסות הסוכר בדם, בעוד שגליקוגן בשריר אינו תורם לכך?','ak-9'],
+  ['גלוקוניאוגנזה: מהו התהליך, מתי הוא מתרחש, ומהם שלושה מקורות פחמניים אפשריים ליצירת גלוקוז דרכו?','ak-10'],
+  ['מנגנון פעולת האינסולין: הסבירי את השרשרת מקישור אינסולין לקולטן בממברנה ועד לכניסת גלוקוז לתא. מה ההבדל הבסיסי בין סוכרת סוג 1 לסוכרת סוג 2?','ak-11'],
+  ['הורמונים נוגדי אינסולין: השווי בין ההשפעות העיקריות של גלוקגון, אדרנלין (אפינפרין) והורמון גדילה על רמת הסוכר בדם.','ak-12'],
+  ['אפקט דמוי אינסולין במאמץ: אם הפרשת האינסולין מעוכבת בזמן מאמץ, כיצד הגוף מפצה על כך כדי לאפשר קליטת גלוקוז בשריר?','ak-13']]}]}
+];
+const STEPS=[];ST.forEach((s,si)=>s.steps.forEach(st=>STEPS.push({...st,si})));
+const N=STEPS.length;
+
+/* ---------- state ---------- */
+const S=()=>A().S;const st=()=>{const s=S();s.act??={i:0,ok:{},og:{}};return s.act};
+const save=()=>A().save();
+let cur=Math.min(st().i||0,N-1);const mem={};
+
+/* ---------- per-type renderers ---------- */
+const fb=(ok,html)=>`<p class="afb ${ok?'ok':'no'}">${ok?'<b>נכון.</b> ':'<b>לא בדיוק.</b> '}${html||''}</p>`;
+const done=(step)=>{const s=st();if(!s.ok[step.id]){s.ok[step.id]=1;A().award?.(3,'פעילות סוכרים');save()}nav()};
+const LET='אבגד';
+function mcqHTML(q,id){return `<p class="aq">${q.q}</p><div class="pro" data-m="${id}" role="group" aria-label="תשובות">${q.o.map((o,k)=>`<button data-k="${k}"><span class="k">${LET[k]}</span><span>${o[0]}</span></button>`).join('')}</div><div class="pfb" aria-live="polite"></div>`}
+function mcqBind(box,q,id,step){A().regQ?.({id,ch:6,q:q.q,o:q.o.map(o=>o[0]),a:q.a,ex:q.ex});
+ box.querySelector(`.pro[data-m="${id}"]`).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const pro=b.parentElement;if(pro.classList.contains('done'))return;pro.classList.add('done');const k=+b.dataset.k,ok=k===q.a;
+  pro.querySelectorAll('button').forEach(x=>{const j=+x.dataset.k;if(j===q.a)x.classList.add('right');else if(j===k)x.classList.add('wrong');x.setAttribute('aria-disabled','true')});
+  pro.nextElementSibling.innerHTML=(ok?'':(q.o[k][1]?`<p class="why"><b>למה זו טעות:</b> ${q.o[k][1]}</p>`:''))+`<p class="exl"><b>${ok?'נכון.':'התשובה הנכונה:'}</b> ${ok?'':q.o[q.a][0]+'. '}${q.ex||''}</p>`;
+  if(ok){done(step)}else{A().srsWrong?.(id);A().addMis?.(id,{ch:6,q:q.q,chosen:q.o[k][0],why:q.o[k][1],correct:q.o[q.a][0],ex:q.ex,src:'s-act'});pro.insertAdjacentHTML('afterend','')}
+  const again=box.querySelector('.again');if(again)again.hidden=false})}
+
+function sortHTML(s){const items=shuf(s.items.map((it,i)=>[...it,i]),s.id.length*13+7);
+ return `<p class="aq">${s.q}</p><p class="ahint">לוחצים על כרטיס, ואז על התיבה שהוא שייך אליה.</p><div class="achips">${items.map(it=>`<button class="achip" data-i="${it[it.length-1]}">${it[0]}</button>`).join('')}</div><div class="abins c${Math.min(s.buckets.length,3)}">${s.buckets.map((b,i)=>`<div class="abin" data-b="${i}" role="button" tabindex="0"><h4>${b}</h4><div class="abin-in"></div></div>`).join('')}</div><div class="afbw" aria-live="polite"></div>`}
+function sortBind(box,s){let sel=null,placed=0;const chips=box.querySelector('.achips'),out=box.querySelector('.afbw');
+ chips.addEventListener('click',e=>{const c=e.target.closest('.achip');if(!c||c.disabled)return;chips.querySelectorAll('.achip').forEach(x=>x.classList.toggle('sel',x===c&&!c.classList.contains('sel')));sel=c.classList.contains('sel')?c:null});
+ const drop=bin=>{if(!sel){out.innerHTML='<p class="afb">קודם בוחרים כרטיס.</p>';return}const it=s.items[+sel.dataset.i];if(+bin.dataset.b===it[1]){sel.classList.remove('sel');sel.disabled=true;bin.querySelector('.abin-in').append(sel);placed++;out.innerHTML=fb(true,it[2]||'');if(placed===s.items.length){out.innerHTML=fb(true,'הכול במקום.'+(s.ex?' '+s.ex:''));done(s)}}else{out.innerHTML=fb(false,`"${it[0]}" לא שייך ל"${s.buckets[+bin.dataset.b]}". נסו תיבה אחרת.`);bin.classList.add('shake');setTimeout(()=>bin.classList.remove('shake'),450)}sel=null;chips.querySelectorAll('.sel').forEach(x=>x.classList.remove('sel'))};
+ box.querySelectorAll('.abin').forEach(bin=>{bin.addEventListener('click',()=>drop(bin));bin.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();drop(bin)}})})}
+
+function orderHTML(s){const items=shuf(s.items.map((t,i)=>[t,i]),s.id.length*31+3);return `<p class="aq">${s.q}</p><ol class="aord"></ol><div class="achips">${items.map(([t,i])=>`<button class="achip" data-i="${i}">${t}</button>`).join('')}</div><div class="afbw" aria-live="polite"></div>`}
+function orderBind(box,s){let n=0;const ol=box.querySelector('.aord'),out=box.querySelector('.afbw');
+ box.querySelector('.achips').addEventListener('click',e=>{const c=e.target.closest('.achip');if(!c||c.disabled)return;if(+c.dataset.i===n){c.disabled=true;c.hidden=true;ol.insertAdjacentHTML('beforeend',`<li>${s.items[n]}</li>`);n++;out.innerHTML=n===s.items.length?fb(true,s.ex||''):'';if(n===s.items.length)done(s)}else{out.innerHTML=fb(false,`"${c.textContent}" עוד לא. מה קורה בשלב ${n+1}?`);c.classList.add('shake');setTimeout(()=>c.classList.remove('shake'),450)}})}
+
+function ringSVG(up){const cx=200,cy=110;const P={C4:[-72,4],C5:[-42,-26],O:[28,-26],C1:[62,4],C2:[30,34],C3:[-40,34]};const pts=['C4','C5','O','C1','C2','C3'].map(k=>[cx+P[k][0],cy+P[k][1]]);
+ const c1=[cx+62,cy+4];let o=`<polygon points="${pts.map(p=>p.join(',')).join(' ')}" class="k-hex"/><line x1="${pts[4][0]}" y1="${pts[4][1]}" x2="${pts[5][0]}" y2="${pts[5][1]}" class="k-line" stroke-width="6"/><rect x="${cx+17}" y="${cy-38}" width="22" height="22" rx="6" class="k-paper"/>`+T(cx+28,cy-20,'O','k-o','middle',18,700)+`<circle cx="${c1[0]}" cy="${c1[1]}" r="16" class="k-ring"/>`+T(c1[0]-22,c1[1]+6,'C1','k-mute','end',14,700)+T(cx-22,cy+12,'גלוקוז','k-mute','middle',14,700);
+ o+=up?`<line x1="${c1[0]}" y1="${c1[1]-16}" x2="${c1[0]}" y2="${c1[1]-52}" stroke="#c0392b" stroke-width="3"/>`+T(c1[0],c1[1]-58,'OH','k-o','middle',19,700)+T(c1[0],c1[1]+44,'H','k-ink','middle',16):`<line x1="${c1[0]}" y1="${c1[1]+16}" x2="${c1[0]}" y2="${c1[1]+52}" stroke="#c0392b" stroke-width="3"/>`+T(c1[0],c1[1]+72,'OH','k-o','middle',19,700)+T(c1[0],c1[1]-30,'H','k-ink','middle',16);
+ return `<svg viewBox="0 0 400 210" class="asvg" role="img" aria-label="טבעת גלוקוז">${o}</svg>`}
+function abHTML(s){return `<p class="aq">${s.q}</p><div class="ab"></div><div class="afbw" aria-live="polite"></div>`}
+function abBind(box,s){let r=0;const w=box.querySelector('.ab'),out=box.querySelector('.afbw');
+ const draw=()=>{w.innerHTML=`<p class="aprog">טבעת ${r+1} מתוך ${s.rounds.length}</p><div class="fig auto">${ringSVG(s.rounds[r]===1)}</div><div class="btns abtns"><button data-v="0">α אלפא</button><button data-v="1">β בטא</button></div>`};draw();
+ w.addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(!b)return;const ok=+b.dataset.v===s.rounds[r];out.innerHTML=fb(ok,ok?(s.rounds[r]?'ה־OH על C1 למעלה, ולכן זו β.':'ה־OH על C1 למטה, ולכן זו α.'):'הסתכלו על ה־OH האדום ליד העיגול של C1: למטה זו α, ולמעלה זו β.');if(ok){r++;if(r===s.rounds.length){w.innerHTML='';out.innerHTML=fb(true,s.ex);done(s)}else setTimeout(draw,500)}})}
+
+function pickHTML(s){return `<p class="aq">${s.q}</p><div class="apick"></div><div class="afbw" aria-live="polite"></div>`}
+function pickBind(box,s){let r=0,sel=new Set();const w=box.querySelector('.apick'),out=box.querySelector('.afbw');
+ const draw=()=>{sel=new Set();const R=s.rounds[r];w.innerHTML=`<p class="aprog">דו־סוכר ${r+1} מתוך ${s.rounds.length}: <b>${R.t}</b></p><div class="achips">${s.chips.map((c,i)=>`<button class="achip" data-i="${i}" aria-pressed="false">${c}</button>`).join('')}</div><div class="btns"><button class="pri" data-check>בדיקה</button></div>`};draw();
+ w.addEventListener('click',e=>{const c=e.target.closest('.achip');if(c){const i=+c.dataset.i;sel.has(i)?sel.delete(i):sel.add(i);c.classList.toggle('sel',sel.has(i));c.setAttribute('aria-pressed',sel.has(i));return}
+  if(e.target.closest('[data-check]')){const R=s.rounds[r];const ok=sel.size===2&&R.a.every(i=>sel.has(i));if(ok){out.innerHTML=fb(true,`<span class="m eqx" dir="ltr">${R.eq}</span>`);r++;if(r===s.rounds.length){w.innerHTML='';out.innerHTML+=fb(true,s.ex);done(s)}else setTimeout(draw,900)}else out.innerHTML=fb(false,sel.size!==2?'בוחרים בדיוק שני חד־סוכרים.':'לא הזוג הזה. נסו שוב.')}})}
+
+function hotHTML(s){return `<p class="aq">${s.q}</p><p class="aprog" data-hc>נמצאו 0 מתוך ${s.groups.length}</p><div class="ahot"><img src="${s.img}" alt="שקף 8 מהמצגת: יצירת צלוביוז משתי מולקולות בטא־גלוקוז" loading="lazy" width="${s.W}" height="${s.H}">${s.spots.map((p,i)=>`<button class="hs" data-i="${i}" style="left:${p.x/s.W*100}%;top:${p.y/s.H*100}%;width:max(44px,${p.r*2/s.W*100}%);aspect-ratio:1" aria-label="מקום בציור ${i+1}"></button>`).join('')}</div><ol class="afound"></ol><div class="afbw" aria-live="polite"></div><div class="btns"><button data-reveal>הראו לי את כל הטעויות</button></div>`}
+function hotBind(box,s){const found=new Set(),out=box.querySelector('.afbw'),ol=box.querySelector('.afound'),cnt=box.querySelector('[data-hc]');
+ const mark=g=>{if(found.has(g))return;found.add(g);box.querySelectorAll('.hs').forEach(h=>{if(s.spots[+h.dataset.i].g===g)h.classList.add('hit')});ol.insertAdjacentHTML('beforeend',`<li>${s.groups[g]}</li>`);cnt.textContent=`נמצאו ${found.size} מתוך ${s.groups.length}`;if(found.size===s.groups.length){out.innerHTML=fb(true,'מצאתי את כל שלוש הטעויות. '+s.ex);done(s)}};
+ box.querySelector('.ahot').addEventListener('click',e=>{const h=e.target.closest('.hs');if(h){mark(s.spots[+h.dataset.i].g);return}if(e.target.tagName==='IMG')out.innerHTML='<p class="afb">כאן אין טעות. חפשו צבע של אטום שלא מתאים, או אטום עם יותר מדי קשרים.</p>'});
+ box.querySelector('[data-reveal]').onclick=()=>s.groups.forEach((_,g)=>mark(g))}
+
+/* liver (slide 29) */
+function liverHTML(s){return `<p class="aq">${s.q}</p><div class="seg2" data-lv><button data-k="0" class="on" aria-pressed="true">רמת סוכר גבוהה</button><button data-k="1" aria-pressed="false">רמת סוכר נמוכה</button></div><div class="fig auto"><svg viewBox="0 0 400 170" class="asvg" role="img" aria-label="דם וכבד"></svg></div><div class="btns" data-dir><button data-v="0">← מהדם לכבד</button><button data-v="1">מהכבד לדם →</button></div><div class="afbw" aria-live="polite"></div>`}
+function liverBind(box,s){let k=0,got=new Set(),ans=null;const svg=box.querySelector('svg'),out=box.querySelector('.afbw');
+ const hexs=(x0,n)=>{let o='';for(let i=0;i<n;i++){const x=x0+(i%4)*30,y=60+Math.floor(i/4)*30;o+=`<polygon points="${[[0,-13],[11,-6],[11,6],[0,13],[-11,6],[-11,-6]].map(p=>(x+p[0])+','+(y+p[1])).join(' ')}" fill="#33c49a" stroke="#1d7a5c"/>`}return o};
+ const draw=()=>{const blood=k===0?(ans===0?2:6):(ans===1?4:2),liver=k===0?(ans===0?10:6):(ans===1?4:8);let o=DEF+T(300,28,'דם','k-head','middle',18,700)+T(90,28,'כבד','k-head','middle',18,700)+`<line x1="200" y1="40" x2="200" y2="160" class="k-dash" stroke-width="1.5" stroke-dasharray="4 4"/>`+hexs(255,blood)+hexs(45,liver);
+  if(ans!=null)o+=ans===0?`<line x1="240" y1="150" x2="160" y2="150" class="k-pen" stroke-width="3" marker-end="url(#acArr)"/>`:`<line x1="160" y1="150" x2="240" y2="150" class="k-pen" stroke-width="3" marker-end="url(#acArr)"/>`;
+  svg.innerHTML=o};draw();
+ box.querySelector('[data-lv]').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;k=+b.dataset.k;ans=null;box.querySelectorAll('[data-lv] button').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});out.innerHTML='';draw()});
+ box.querySelector('[data-dir]').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const v=+b.dataset.v,ok=v===k;if(ok){ans=v;draw();got.add(k);out.innerHTML=fb(true,k===0?'הסוכר בדם גבוה, ולכן הכבד מכניס גלוקוז ובונה ממנו גליקוגן. הסוכר בדם יורד.':'הסוכר בדם נמוך, ולכן הכבד מפרק גליקוגן ומוציא גלוקוז לדם. הסוכר בדם עולה.')+(got.size<2?'<p class="afb">עכשיו נסו את המצב השני.</p>':'');if(got.size===2)done(s)}else out.innerHTML=fb(false,k===0?'כשיש הרבה סוכר בדם, הכבד לא מוסיף עוד. הוא אוסף ושומר.':'כשחסר סוכר בדם, הכבד לא לוקח עוד. הוא נותן מהמאגר.')})}
+
+/* fasting slider (slide 30) */
+function fastHTML(s){return `<p class="aq">${s.q}</p><div class="fig auto"><svg viewBox="0 0 400 170" class="asvg" role="img" aria-label="מאגרי גליקוגן בכבד לפי שעות צום"></svg></div><label class="arng">שעות צום: <b data-h>0</b><input type="range" min="0" max="24" step="1" value="0" aria-label="שעות צום"></label><div class="asub"></div>`}
+function fastBind(box,s){const svg=box.querySelector('svg'),inp=box.querySelector('input'),hv=box.querySelector('[data-h]');
+ const draw=h=>{const lvl=Math.max(0,1-h/18),sugar=h<12?1:Math.max(.55,1-(h-12)/24);hv.textContent=h;let o=T(110,24,'גליקוגן בכבד','k-head','middle',16,700)+`<rect x="70" y="36" width="80" height="110" rx="8" class="k-box"/><rect x="74" y="${40+102*(1-lvl)}" width="72" height="${102*lvl}" rx="6" fill="#33c49a"/>`+T(290,24,'סוכר בדם','k-head','middle',16,700)+`<rect x="250" y="36" width="80" height="110" rx="8" class="k-box"/><rect x="254" y="${40+102*(1-sugar)}" width="72" height="${102*sugar}" rx="6" fill="#d9a43a"/>`;
+  o+=T(200,166,h<12?'הכבד מפרק גליקוגן ושומר על הסוכר בדם':'המאגרים נגמרים: הסוכר בדם יורד',h<12?'k-pen':'k-red','middle',15,700);svg.innerHTML=o};draw(0);
+ inp.addEventListener('input',()=>draw(+inp.value))}
+
+/* arrows map (slides 33/42/44) */
+const AR={gs:'גליקוגנסיס',gy:'גליקוגנוליזיס',gn:'גלוקוניאוגנזה',gl:'גליקוליזה וקרבס'};
+function arrowsHTML(s){return `<p class="aq">${s.q}</p><div class="aarr"></div><div class="afbw" aria-live="polite"></div>`}
+function arrowsBind(box,s){let r=0,on=new Set();const w=box.querySelector('.aarr'),out=box.querySelector('.afbw');
+ const svg=()=>{const nd=(x,y,t,c='k-box')=>`<rect x="${x-62}" y="${y-22}" width="124" height="44" rx="20" class="${c}"/>`+T(x,y+6,t,'k-head','middle',16,700);
+  const ar=(k,x1,y1,x2,y2,lx,ly,la)=>{const a=on.has(k);return `<g class="aar${a?' on':''}" data-a="${k}" role="button" tabindex="0" aria-pressed="${a}" aria-label="${AR[k]}"><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="transparent" stroke-width="26"/><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="aln" stroke-width="${a?5:2.5}" marker-end="url(#acArr)"/>${T(lx,ly,AR[k],a?'k-pen':'k-mute',la,15,700)}</g>`};
+  return `<svg viewBox="0 0 400 330" class="asvg" role="img" aria-label="מפת תהליכי הגלוקוז">${DEF}${ar('gs',176,142,176,64,166,108,'end')}${ar('gy',224,64,224,142,234,108,'start')}${ar('gn',90,230,150,186,8,212,'start')}${ar('gl',200,186,200,262,212,228,'start')}${nd(200,42,'גליקוגן')}${nd(200,164,'גלוקוז','k-mark')}${nd(80,256,'לא סוכריים')}${nd(200,286,'CO₂ + H₂O')}</svg>`};
+ const draw=()=>{const R=s.rounds[r];w.innerHTML=`<p class="aprog">מצב ${r+1} מתוך ${s.rounds.length}: <b>${R.t}</b></p><div class="fig auto">${svg()}</div><div class="btns"><button class="pri" data-check>בדיקה</button></div>`};
+ on=new Set();draw();
+ const tog=g=>{const k=g.dataset.a;on.has(k)?on.delete(k):on.add(k);const ch=w.querySelector('.btns');w.querySelector('.fig').innerHTML=svg()};
+ w.addEventListener('click',e=>{const g=e.target.closest('.aar');if(g){tog(g);return}
+  if(e.target.closest('[data-check]')){const R=s.rounds[r];const ok=R.a.length===on.size&&R.a.every(k=>on.has(k));if(ok){out.innerHTML=fb(true,R.a.map(k=>AR[k]).join(' + ')+'.');r++;if(r===s.rounds.length){w.innerHTML='';out.innerHTML+=fb(true,s.ex);done(s)}else setTimeout(()=>{on=new Set();draw()},1000)}else out.innerHTML=fb(false,`בחרתי ${on.size} חיצים. במצב הזה פועלים ${R.a.length} תהליכים. חשבו: הסוכר בדם צריך לעלות או לרדת?`)}});
+ w.addEventListener('keydown',e=>{const g=e.target.closest('.aar');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();tog(g)}})}
+
+/* graphs (redrawn from slides 36, 41, 45 — approximate values) */
+const GR={
+ snack:{x:[0,150],xl:'דקות אחרי חטיף מתוק',lines:[{n:'גלוקוז בדם',c:'#2b5ea7',p:[[0,30],[20,32],[35,52],[55,72],[70,60],[85,40],[100,27],[112,24],[130,30],[150,30]]},{n:'אינסולין בדם',c:'#c0392b',p:[[0,46],[22,48],[35,62],[50,76],[65,82],[78,83],[90,72],[105,55],[120,47],[135,45],[150,48]]}],base:30,bl:'רמה תקינה',y:[0,100],yl:''},
+ glu:{x:[0,60],xl:'משך המאמץ (דקות)',lines:[{n:'גלוקגון',c:'#2e7d6b',p:[[0,0],[32,66],[60,73]]}],y:[-25,100],yl:'שינוי (%)'},
+ epi:{x:[0,60],xl:'משך המאמץ (דקות)',lines:[{n:'נוראפינפרין',c:'#232838',p:[[0,0],[30,300],[60,580]]},{n:'אפינפרין',c:'#a83f62',p:[[0,0],[30,110],[60,220]],d:1}],y:[0,600],yl:'שינוי (%)'}};
+const interp=(p,x)=>{for(let i=1;i<p.length;i++)if(x<=p[i][0]){const[a,b]=[p[i-1],p[i]];return a[1]+(b[1]-a[1])*(x-a[0])/(b[0]-a[0])}return p[p.length-1][1]};
+function graphSVG(g,t){const X0=46,X1=384,Y0=200,Y1=20;const sx=x=>X0+(x-g.x[0])/(g.x[1]-g.x[0])*(X1-X0),sy=y=>Y0-(y-g.y[0])/(g.y[1]-g.y[0])*(Y0-Y1);
+ let o=`<line x1="${X0}" y1="${Y0}" x2="${X1}" y2="${Y0}" class="k-line" stroke-width="1.5"/><line x1="${X0}" y1="${Y0}" x2="${X0}" y2="${Y1}" class="k-line" stroke-width="1.5"/>`;
+ [0,.25,.5,.75,1].forEach(f=>{const xv=g.x[0]+f*(g.x[1]-g.x[0]);o+=T(sx(xv),Y0+18,Math.round(xv),'k-mute','middle',13)});
+ if(g.yl){[0,.5,1].forEach(f=>{const yv=g.y[0]+f*(g.y[1]-g.y[0]);o+=T(X0-6,sy(yv)+5,Math.round(yv),'k-mute','end',12)});if(g.y[0]<0)o+=`<line x1="${X0}" y1="${sy(0)}" x2="${X1}" y2="${sy(0)}" class="k-dash" stroke-width="1" stroke-dasharray="3 4"/>`}
+ if(g.base!=null)o+=`<line x1="${X0}" y1="${sy(g.base)}" x2="${X1}" y2="${sy(g.base)}" stroke="#2b5ea7" stroke-width="1.5" stroke-dasharray="6 5"/>`+T(X1,sy(g.base)+16,g.bl,'k-mute','end',13);
+ g.lines.forEach(l=>{o+=`<polyline points="${l.p.map(([x,y])=>sx(x)+','+sy(y)).join(' ')}" fill="none" stroke="${l.c}" stroke-width="3" ${l.d?'stroke-dasharray="8 6"':''}/>`;const yv=interp(l.p,t);o+=`<circle cx="${sx(t)}" cy="${sy(yv)}" r="6" fill="${l.c}"/>`});
+ o+=`<line x1="${sx(t)}" y1="${Y0}" x2="${sx(t)}" y2="${Y1}" class="k-dash" stroke-width="1.5"/>`+T(200,236,g.xl,'k-mute','middle',14,700);
+ return `<svg viewBox="0 0 400 244" class="asvg" role="img" aria-label="גרף">${o}</svg>`}
+function graphHTML(s){const tabs=s.g==='ex'?`<div class="seg2" data-gt><button data-k="glu" class="on" aria-pressed="true">גלוקגון (שקף 41)</button><button data-k="epi" aria-pressed="false">אפינפרין ונוראפינפרין (שקף 45)</button></div>`:'';
+ return `<p class="aq">${s.q}</p>${tabs}<div class="fig auto ag"></div><div class="aleg"></div><label class="arng"><span data-tl></span><input type="range" min="0" max="100" value="0" aria-label="זמן"></label><p class="ahint">הגרף משורטט מחדש לפי הגרף שבמצגת. הערכים בקירוב.</p><div class="asub"></div>`}
+function graphBind(box,s){let key=s.g==='ex'?'glu':'snack';const inp=box.querySelector('input'),tl=box.querySelector('[data-tl]');
+ const draw=()=>{const g=GR[key],t=g.x[0]+(+inp.value/100)*(g.x[1]-g.x[0]);box.querySelector('.ag').innerHTML=graphSVG(g,t);
+  box.querySelector('.aleg').innerHTML=g.lines.map(l=>`<span><i style="background:${l.c}"></i>${l.n}: <b>${Math.round(interp(l.p,t))}${g.yl?'%':''}</b></span>`).join('');
+  tl.textContent=`${Math.round(t)} דקות`};draw();inp.addEventListener('input',draw);
+ const gt=box.querySelector('[data-gt]');if(gt)gt.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;key=b.dataset.k;gt.querySelectorAll('button').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});draw()})}
+
+/* open questions (slides 51-52) — answers from the answer key blocks already on the page */
+function openHTML(s){const og=st().og||{};return `<p class="aq">${s.q}</p><ol class="aopen">${s.items.map(([q,ak],i)=>`<li data-i="${i}"><p>${q}</p><textarea rows="2" aria-label="התשובה שלי לשאלה ${i+1}" placeholder="אפשר לכתוב כאן (לא נשמר)"></textarea><div class="btns"><button data-show="${ak}">לפתוח את התשובה</button></div><div class="aans" hidden></div><div class="aself" hidden role="group" aria-label="כמה ידעתי"><span>כמה ידעתי?</span><button data-g="2" class="${og[i]===2?'on':''}">ידעתי</button><button data-g="1" class="${og[i]===1?'on':''}">חלקית</button><button data-g="0" class="${og[i]===0?'on':''}">לא ידעתי</button></div></li>`).join('')}</ol><p class="aprog" data-osum></p>`}
+function openBind(box,s){const sum=()=>{const og=st().og||{},v=Object.values(og);box.querySelector('[data-osum]').textContent=v.length?`סימנתי ${v.length} מתוך ${s.items.length}: ידעתי ${v.filter(x=>x===2).length}, חלקית ${v.filter(x=>x===1).length}, לא ידעתי ${v.filter(x=>x===0).length}.`:''};sum();
+ box.querySelector('.aopen').addEventListener('click',e=>{const li=e.target.closest('li');if(!li)return;const sh=e.target.closest('[data-show]');
+  if(sh){const ak=document.getElementById(sh.dataset.show);const d=ak&&ak.querySelector('.akdef');const a=li.querySelector('.aans');a.innerHTML=(d?`<p><b>ממפתח התשובות:</b> ${d.innerHTML}</p>`:'')+`<p><a href="#${sh.dataset.show}">להסבר המלא עם האיור</a></p>`;a.hidden=false;li.querySelector('.aself').hidden=false;sh.hidden=true;return}
+  const g=e.target.closest('[data-g]');if(g){const s2=st();s2.og??={};s2.og[li.dataset.i]=+g.dataset.g;save();li.querySelectorAll('[data-g]').forEach(x=>x.classList.toggle('on',x===g));sum();if(Object.keys(s2.og).length===s.items.length)done(s)}})}
+
+const R={mcq:[(s)=>mcqHTML(s,'act-'+s.id),(b,s)=>mcqBind(b,s,'act-'+s.id,s)],sort:[sortHTML,sortBind],order:[orderHTML,orderBind],ab:[abHTML,abBind],pick:[pickHTML,pickBind],hot:[hotHTML,hotBind],liver:[liverHTML,liverBind],fast:[fastHTML,fastBind],arrows:[arrowsHTML,arrowsBind],graph:[graphHTML,graphBind],open:[openHTML,openBind]};
+
+/* ---------- shell ---------- */
+const fixR=el=>{const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);const L=[];while(w.nextNode()){const n=w.currentNode;if(/\d\s*–\s*\d/.test(n.data)&&!n.parentElement.closest('svg,.ltrn,textarea'))L.push(n)}L.forEach(n=>{const sp=document.createElement('span');sp.innerHTML=n.data.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/(\d+)\s*–\s*(\d+)/g,'<span class="ltrn">$1–$2</span>');n.replaceWith(...sp.childNodes)})};
+const LR=h=>h.replace(/(\d+(?:[.,]\d+)?)\s*[–-]\s*(\d+(?:[.,]\d+)?)(?![^<]*>)/g,'<span class="ltrn">$1–$2</span>');
+root.innerHTML=`<nav class="astations" aria-label="תחנות הפעילות">${ST.map((s,i)=>`<button data-st="${i}">${i+1}. ${s.t}</button>`).join('')}</nav><div class="abar"><span class="aprog" data-pr></span><span class="aline"><i></i></span></div><div class="astep" aria-live="polite"></div><div class="anav"><button data-nav="-1">→ הקודם</button><button data-again>להתחיל את הצעד מחדש</button><button class="pri" data-nav="1">הבא ←</button></div>`;
+const stepEl=root.querySelector('.astep');
+function nav(){const s=st();root.querySelector('[data-pr]').textContent=`צעד ${cur+1} מתוך ${N} · ${Object.keys(s.ok).filter(k=>STEPS.some(x=>x.id===k)).length} הושלמו`;root.querySelector('.aline i').style.width=((cur+1)/N*100)+'%';
+ root.querySelectorAll('[data-st]').forEach(b=>{const i=+b.dataset.st;const ids=ST[i].steps.map(x=>x.id);b.classList.toggle('on',STEPS[cur].si===i);b.classList.toggle('done',ids.every(id=>s.ok[id]))});
+ root.querySelector('[data-nav="-1"]').disabled=cur===0;const nx=root.querySelector('[data-nav="1"]');nx.textContent=cur===N-1?'סוף הפעילות':'הבא ←';nx.disabled=cur===N-1}
+function show(i,focus){cur=Math.max(0,Math.min(N-1,i));const s=STEPS[cur],stn=ST[s.si];st().i=cur;save();
+ const [h,b]=R[s.type];stepEl.innerHTML=`<div class="ahead"><h3>${stn.t}</h3><span class="asl">${LR(stn.sl)}</span>${st().ok[s.id]?'<span class="adone">עשיתי</span>':''}</div><div class="abody">${h(s)}</div>`;
+ b(stepEl.querySelector('.abody'),s);fixR(stepEl);
+ if(s.sub){const sb=stepEl.querySelector('.asub');const id='act-'+s.id+'-q';sb.innerHTML=mcqHTML(s.sub,id);mcqBind(sb,s.sub,id,s)}
+ nav();if(focus){stepEl.querySelector('h3').setAttribute('tabindex','-1');stepEl.querySelector('h3').focus({preventScroll:true});root.scrollIntoView({block:'start',behavior:'instant'})}}
+root.addEventListener('click',e=>{const n=e.target.closest('[data-nav]');if(n){show(cur+ +n.dataset.nav,true);return}const t=e.target.closest('[data-st]');if(t){show(STEPS.findIndex(x=>x.si===+t.dataset.st),true);return}if(e.target.closest('[data-again]'))show(cur,false)});
+show(cur,false);
 })();
 </script>
 <script>
