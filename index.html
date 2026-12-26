@@ -880,6 +880,56 @@ main button:not(.el2):not(.term):not(.mchip){min-width:44px}
 #toast{top:auto;bottom:22px;z-index:50;transform:translate(-50%,10px);max-width:calc(100vw - 32px);text-align:center}
 #toast.on{transform:translate(-50%,0)}
 @media(max-width:760px){.tbl{max-height:none}}
+/* ---- answer-key definitions ---- */
+.akhead{margin:34px 0 10px;padding-top:18px;border-top:2px dashed var(--dash)}
+.akhead h3{margin:0 0 4px;font-family:var(--serif);font-size:24px}
+.akhead p{margin:0;color:var(--ink-soft)}
+.ak{margin:22px 0;padding:18px 20px;background:var(--paper2);border:1.5px solid var(--cardb);border-radius:6px 14px 14px 6px;border-inline-start:4px solid var(--uc,var(--c6))}
+.akt{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.akt h3{margin:0;font-size:20px;font-family:var(--serif)}
+.akn{flex:none;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;border:2px solid var(--uc,var(--c6));font-weight:800;font-size:14px;color:var(--ink)}
+.akdef{margin:0 0 12px;font-size:17px;line-height:1.75}
+.akdef b{background:linear-gradient(transparent 55%,var(--marker-soft) 55%)}
+.akex{border-top:1.5px dashed var(--dash);padding-top:12px}
+.akmine{display:inline-block;font-size:12.5px;font-weight:700;color:var(--pen-blue);border:1.5px dashed var(--pen-blue);border-radius:999px;padding:2px 10px;margin-bottom:8px}
+.akcap{margin:8px 0 0;color:var(--ink-soft);font-size:15.5px}
+.akh4{margin:18px 0 4px;font-size:17px}
+.akseg{flex-wrap:wrap;margin:6px 0 10px}
+.akcols{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+.akcol{border:1.5px solid var(--cardb);border-radius:10px;padding:10px 14px;background:var(--paper)}
+.akcol h4{margin:0 0 4px;font-size:15px}.akcol.good h4{color:var(--pos)}.akcol.bad h4{color:var(--neg)}
+.akcol p{margin:0}
+.akwarn{border-inline-start-color:var(--pen-red)}
+.ak .fig svg,.see+.fig svg{width:100%;height:auto;display:block;direction:ltr}
+@media(max-width:600px){.akcols{grid-template-columns:1fr}.ak{padding:14px 12px}}
+/* svg classes */
+.k-ink{fill:var(--ink)}.k-mute{fill:var(--ink-soft)}.k-head{fill:var(--ink);font-family:var(--serif)}
+.k-o{fill:#c0392b}.k-pen{fill:var(--pen-blue);stroke:var(--pen-blue)}.k-penf{fill:var(--pen-blue)}
+.k-red{fill:var(--pen-red);stroke:var(--pen-red)}.k-redf{fill:var(--pen-red)}
+text.k-pen,text.k-red{stroke:none}
+.k-line{stroke:var(--ink)}.k-dash{stroke:var(--pencil)}.k-hb{stroke:var(--pen-blue)}
+.k-paper{fill:var(--paper2);stroke:var(--paper2)}
+.k-ring{fill:none;stroke:var(--pen-blue);stroke-width:2;stroke-dasharray:4 3}
+.k-mark{fill:var(--marker-soft);stroke:var(--marker);stroke-width:1.5}
+.k-box{fill:var(--paper);stroke:var(--cardb);stroke-width:1.5}
+.k-blood{fill:rgba(192,57,43,.12);stroke:var(--pen-red);stroke-width:1.5}
+.k-hex{fill:var(--paper);stroke:var(--ink);stroke-width:2}
+.k-glc{fill:#f4d58a;stroke:#8a6312;stroke-width:1.5}
+.k-mem{fill:#e8c6a8;stroke:#a9532f;stroke-width:1}
+.k-rec{stroke:#6a5a9e}.k-ins{fill:#2e7d6b}.k-glut{fill:#5b8fd6;stroke:#2b5ea7}
+.k-ves{fill:none;stroke:#6a5a9e;stroke-width:1.5;stroke-dasharray:3 3}
+.k-enz{fill:#a83f62;opacity:.85}
+:root[data-theme=dark] .k-o{fill:#ff8a7a}
+:root[data-theme=dark] .k-glc{fill:#c9a24a;stroke:#f4d58a}
+:root[data-theme=dark] .k-mem{fill:#6b4a36;stroke:#e09a72}
+.ak .tbl table{min-width:0!important}
+.akcol.good h4{color:var(--teal)}.akcol.bad h4{color:var(--terra)}
+/* "מה רואים כאן?" explainer next to every visual */
+.see{margin:14px 0 10px;padding:10px 14px;background:var(--paper);border:1.5px dashed var(--pen-blue);border-radius:10px;font-size:16px;line-height:1.7;color:var(--ink);max-width:100%}
+.see>b:first-child{color:var(--pen-blue);margin-inline-end:4px}
+.seemine{display:inline-block;margin-inline-start:6px;font-size:12px;font-weight:700;color:var(--pen-blue);opacity:.8;white-space:nowrap}
+.two>.see,.grid2>.see{grid-column:1/-1}
+.ak .tbl thead th{white-space:normal}
 </style>
 </head>
 <body>
@@ -1479,6 +1529,33 @@ main button:not(.el2):not(.term):not(.mchip){min-width:44px}
   <div class="tile"><h4>⬡⬡ דו־סוכר</h4><p>שני חד־סוכרים + יציאת מים = <b>קשר גליקוזידי</b>.</p></div>
   <div class="tile"><h4>⬡⬡⬡… רב־סוכר</h4><p>שרשראות ארוכות. בעולם החי – מגלוקוז ונגזרותיו.</p></div>
  </div>
+ <div class="akhead" id="ak-key"><h3>מפתח התשובות · מבנה הסוכרים</h3><p>ההגדרות מתוך מפתח התשובות לשאלות שבסוף מצגת הסוכרים. מתחת לכל הגדרה מופיע הסבר במילים פשוטות.</p></div>
+ <div class="ak" id="ak-1"><div class="akt"><span class="akn">1</span><h3>חד־סוכר וקבוצות</h3></div>
+  <p class="akdef"><b>חד־סוכר</b> (סוכר פשוט) הוא פחמימה בעלת שרשרת פחמנית הכוללת <b>קבוצות הידרוקסיל</b> ו<b>קבוצת קרבוניל</b> (אלדהיד או קטון). גלוקוז וגלקטוז הם <b>אלדהידים</b> ונבדלים זה מזה בסידור המרחבי, למשל סביב פחמן מספר 4 (C4). פרוקטוז הוא <b>קטון</b>.</p>
+  <div class="akex"><span class="akmine">הסבר נוסף של Claude · ממתין לאישור</span>
+   <dl class="lb"><dt>הידרוקסיל</dt><dd><span class="m">OH</span>: חמצן ומימן שתלויים על פחמן. בסוכר יש כמה כאלה, כמעט על כל פחמן.</dd><dt>קרבוניל</dt><dd><span class="m">C=O</span>: חמצן שמחובר לפחמן בקשר כפול. בכל חד־סוכר יש קרבוניל אחד בלבד.</dd><dt>אלדהיד</dt><dd>הקרבוניל נמצא <b>בקצה</b> השרשרת (על C1).</dd><dt>קטון</dt><dd>הקרבוניל נמצא <b>באמצע</b> השרשרת (בפרוקטוז על C2).</dd><dt>סידור מרחבי</dt><dd>אותם אטומים בדיוק, אבל קבוצה אחת פונה לצד השני, כמו כפפה ימנית וכפפה שמאלית.</dd></dl>
+   <div class="seg2 akseg" id="akS1"><button data-k="0" class="on">גלוקוז</button><button data-k="1">גלקטוז</button><button data-k="2">פרוקטוז</button></div>
+   <div class="fig auto"><svg id="akSv1" viewBox="0 0 400 400" role="img" aria-label="שרשרת הסוכר עם סימון הקבוצות"></svg></div>
+   <p class="akcap" id="akC1"></p></div></div>
+
+ <div class="ak" id="ak-2"><div class="akt"><span class="akn">2</span><h3>טבעת ואנומרים</h3></div>
+  <p class="akdef">בסגירת הטבעת נוצר <b>פחמן אנומרי</b>. בגלוקוז מדובר בפחמן מספר 1 (C1). <b>בצורת אלפא</b>, קבוצת ההידרוקסיל של פחמן 1 נמצאת בייצוג הסטנדרטי <b>כלפי מטה</b>. לעומת זאת <b>בצורת בטא</b>, קבוצת ההידרוקסיל נמצאת <b>כלפי מעלה</b>.</p>
+  <div class="akex"><span class="akmine">הסבר נוסף של Claude · ממתין לאישור</span>
+   <p>כשהשרשרת נסגרת לטבעת, הקרבוניל שעל C1 נפתח ונהיה פחמן "חדש" עם <span class="m">OH</span>. ל־<span class="m">OH</span> הזה יש שתי אפשרויות לשבת: למטה או למעלה. זה הפחמן האנומרי. שתי הצורות נקראות <b>אנומרים</b>: אותו גלוקוז, וההבדל רק בכיוון של ה־<span class="m">OH</span> על C1.</p>
+   <div class="fig auto"><svg id="akSv2" viewBox="0 0 400 250" role="img" aria-label="גלוקוז אלפא מול בטא"></svg></div>
+   <p class="akcap">כדי לזכור: <b>אלפא – למטה, בטא – למעלה.</b> הסימון החשוב הוא העיגול על C1, ושאר הטבעת זהה בשתי הצורות.</p></div></div>
+
+ <div class="ak" id="ak-3"><div class="akt"><span class="akn">3</span><h3>דו־סוכרים</h3></div>
+  <p class="akdef">בתגובת <b>דחיסה</b> משתחררת מולקולת מים <span class="m">H<sub>2</sub>O</span>. <b>סוכרוז</b> מורכב מגלוקוז ופרוקטוז. <b>לקטוז</b> מורכב מגלוקוז וגלקטוז.</p>
+  <div class="akex"><span class="akmine">הסבר נוסף של Claude · ממתין לאישור</span>
+   <p>"דחיסה" כאן פירושה ששני חד־סוכרים מתחברים ויוצאת מהם מולקולת מים. מאחד יוצא <span class="m">OH</span>, מהשני יוצא <span class="m">H</span>, ויחד הם נהיים <span class="m">H<sub>2</sub>O</span>. החמצן שנשאר באמצע מחבר בין שתי הטבעות, וזה <b>הקשר הגליקוזידי</b>. פירוק של דו־סוכר הוא אותה תגובה בכיוון ההפוך: מוסיפים מים והקשר נשבר.</p>
+   <div class="fig auto"><svg id="akSv3" viewBox="0 0 400 384" role="img" aria-label="תגובת דחיסה של שני חד־סוכרים"></svg></div>
+   <div class="tbl"><table><thead><tr><th>דו־סוכר</th><th>מורכב מ־</th><th>איפה נמצא</th></tr></thead><tbody><tr><th>סוכרוז</th><td>גלוקוז + פרוקטוז</td><td>סוכר הקנה</td></tr><tr><th>לקטוז</th><td>גלוקוז + גלקטוז</td><td>סוכר החלב</td></tr></tbody></table></div></div></div>
+
+ <div class="ak akwarn" id="ak-5"><div class="akt"><span class="akn">5</span><h3>אי־דיוקים במצגת</h3></div>
+  <p class="akdef">יש לשים לב לסימונים ולתרשימים לא אחידים בשקפים. לדוגמה, בשקף הפתיחה הקווים והחיצים לקבוצות הפונקציונליות משובשים. בנוסף, בחלק מהתרשימים מופיעות תוויות באנגלית או סימונים אטומיים שגויים, כגון צבעים המזוהים בדרך כלל עם חנקן במקום חמצן, או תיוג כפול של פחמנים.</p>
+  <div class="akex"><span class="akmine">הסבר נוסף של Claude · ממתין לאישור</span>
+   <p>כשאני לומדת מהשקפים, כדאי לבדוק את המבנה לפי הכללים ולא לפי הציור: לקרבוניל יש קשר כפול <span class="m">C=O</span>, ל־<span class="m">OH</span> קשר יחיד, ולכל פחמן מספר אחד בלבד (C1 עד C6). אם בציור מופיע צבע של חנקן, באטום הזה בסוכר יש בעצם חמצן: בסוכרים אין חנקן בכלל, רק C, H ו־O.</p></div></div>
 </div>
 <div class="lsec" id="s-poly"><h2 class="lh"><span>2</span>גליקוגן, עמילן וצלולוז</h2>
  <div class="seg2" id="poSeg"><button data-k="0" class="on">גליקוגן</button><button data-k="1">עמילן</button><button data-k="2">צלולוז</button></div>
@@ -1491,6 +1568,12 @@ main button:not(.el2):not(.term):not(.mchip){min-width:44px}
   <div class="tile"><h4>α1-4 · מלטוז</h4><p>שתי מולקולות גלוקוז בזווית ביניהן</p></div>
   <div class="tile"><h4>β1-4 · צלוביוז</h4><p>קשר β בין C1 ל־C4 בטבעת הבאה</p></div>
  </div>
+ <div class="ak" id="ak-4"><div class="akt"><span class="akn">4</span><h3>רב־סוכרים</h3></div>
+  <p class="akdef">כולם פולימרים של גלוקוז. <b>גליקוגן</b> (בעלי חיים) ו<b>עמילן</b> (צמחים, בעיקר עמילוז ועמילופקטין) מבוססים על קשרים מסוג <span class="m">α1-4</span> ועל הסתעפויות מסוג <span class="m">α1-6</span>. לגליקוגן יש הסתעפות צפופה יותר מאשר לעמילן. <b>צלולוז</b> (דופן תא צמחי) בנוי מקשרים ליניאריים מסוג <span class="m">β1-4</span>, היוצרים סיבים וקשרי מימן חזקים.</p>
+  <div class="akex"><span class="akmine">הסבר נוסף של Claude · ממתין לאישור</span>
+   <dl class="lb"><dt>פולימר</dt><dd>שרשרת ארוכה של יחידות זהות. כאן כל חוליה היא גלוקוז.</dd><dt><span class="m">α1-4</span></dt><dd>C1 של חוליה אחת מתחבר ל־C4 של החוליה הבאה, בצורת אלפא. כך השרשרת ממשיכה <b>ישר</b>.</dd><dt><span class="m">α1-6</span></dt><dd>C1 מתחבר ל־C6 של חוליה שכבר נמצאת בשרשרת. כך יוצא ממנה <b>ענף</b> לצד.</dd><dt><span class="m">β1-4</span></dt><dd>אותו חיבור 1-4, אבל בצורת בטא: כל חוליה הפוכה ביחס לקודמת, והשרשרת יוצאת ישרה וארוכה. שרשראות כאלה נצמדות זו לזו בקשרי מימן ויוצרות סיב חזק.</dd><dt>עמילוז / עמילופקטין</dt><dd>שני חלקי העמילן: עמילוז היא שרשרת בלי ענפים, ובעמילופקטין יש ענפים, אבל פחות מבגליקוגן.</dd></dl>
+   <div class="fig auto"><svg id="akSv4" viewBox="0 0 400 610" role="img" aria-label="גליקוגן, עמילן וצלולוז"></svg></div>
+   <p class="akcap">כל עיגול הוא גלוקוז אחד. אצל שלושתם החוליות זהות, וההבדל הוא רק בדרך שבה הן מחוברות.</p></div></div>
 </div>
 <div class="lsec" id="s-diet"><h2 class="lh"><span>3</span>פחמימות וסיבים בתזונה</h2>
  <div class="grid3">
@@ -1504,6 +1587,18 @@ main button:not(.el2):not(.term):not(.mchip){min-width:44px}
  <h3>סיבים תזונתיים</h3>
  <div class="rule">פחמימות צמחיות שאינן מתפרקות באנזימי מערכת העיכול העליונה (קיבה, תריסריון, מעי דק). למשל: <b>צלולוז</b>.</div>
  <div class="fig auto"><svg id="fbrSvg" viewBox="0 0 800 260"></svg></div>
+ <div class="ak" id="ak-7"><div class="akt"><span class="akn">7</span><h3>מקור תזונתי</h3></div>
+  <p class="akdef"><b>איכות המזון</b> (תכולת סיבים, ויטמינים, מינרלים ועומס גליקמי) חשובה יותר מהסיווג הכימי ההיסטורי ל"פשוטות מול מורכבות". דוגמאות למקורות מומלצים: דגנים מלאים, קטניות, ירקות ופירות שלמים. דוגמאות למקורות פחות מומלצים: סוכרים מוספים וקמח לבן.</p>
+  <div class="akex"><span class="akmine">הסבר נוסף של Claude · ממתין לאישור</span>
+   <p>פעם חילקו לפי <b>הכימיה</b>: חד ודו־סוכרים הם "פשוטים" ורב־סוכרים "מורכבים". היום מסתכלים על <b>המזון כולו</b>: מה עוד יש בו מלבד הסוכר, ועד כמה מהר הוא מעלה את הסוכר בדם. <b>עומס גליקמי</b> הוא מדד לשאלה הזאת בדיוק: כמה המזון מעלה את רמת הסוכר בדם. לכן לחם מקמח לבן הוא "פחמימה מורכבת", ובכל זאת הוא ברשימת הפחות מומלצים.</p>
+   <div class="akcols"><div class="akcol good"><h4>מקורות מומלצים</h4><p>דגנים מלאים · קטניות · ירקות ופירות שלמים</p></div><div class="akcol bad"><h4>מקורות פחות מומלצים</h4><p>סוכרים מוספים · קמח לבן</p></div></div></div></div>
+
+ <div class="ak" id="ak-8"><div class="akt"><span class="akn">8</span><h3>סיבים תזונתיים</h3></div>
+  <p class="akdef">לאדם חסרים אנזימים המפרקים את הקשרים הכימיים <span class="m">β1-4</span> שבצלולוז. <b>סיבים מסיסים</b> לרוב מותססים במעי הגס על ידי הפלורה הטבעית, ותורמים לתוצרי תסיסה ולהשפעות מטבוליות. <b>סיבים בלתי מסיסים</b> לרוב אינם מותססים, והם מגדילים את הנפח ומרככים את הצואה.</p>
+  <div class="akex"><span class="akmine">הסבר נוסף של Claude · ממתין לאישור</span>
+   <p>האנזים שמפרק סוכרים מתאים לקשר מסוים, כמו מפתח למנעול. לאנזימים שלנו יש "מפתח" לקשר α בלבד, ולכן עמילן וגליקוגן נפרקים, וצלולוז עם קשרי β עובר את המעי הדק שלם. במעי הגס יש לו שתי דרכים:</p>
+   <div class="fig auto"><svg id="akSv8" viewBox="0 0 400 290" role="img" aria-label="אנזים חותך קשר אלפא ולא קשר בטא"></svg></div>
+   <dl class="lb"><dt>פלורה טבעית</dt><dd>החיידקים שחיים במעי הגס.</dd><dt>מותסס</dt><dd>החיידקים "אוכלים" את הסיב ומפרקים אותו. מה שנוצר מזה הוא תוצרי התסיסה (בשקף: חומצות שומן מסוימות).</dd><dt>מסיס</dt><dd>מתמוסס במים. לרוב מותסס על ידי החיידקים.</dd><dt>בלתי מסיס</dt><dd>לא מתמוסס ולרוב לא מותסס. עובר כמו שהוא, מגדיל את הנפח ומרכך את הצואה.</dd></dl></div></div>
 </div>
 </div>
 <div class="sub" id="p-s2" data-title="הסוכר בגוף ואספקת אנרגיה">
@@ -1523,6 +1618,24 @@ main button:not(.el2):not(.term):not(.mchip){min-width:44px}
   <div class="tile"><h4>3 · גלוקוניאוגנזה</h4><p>ייצור גלוקוז מחומרים לא סוכריים (גליצרול, ח. אמינו, חומצות). בכבד, ברעב ובמאמץ.</p></div>
  </div>
  <div class="warn"><b>המוח</b> מנצל כמעט רק סוכר, אבל אין לו מאגרי גליקוגן. מאגרי הכבד מתכלים אחרי 12–24 שעות צום.</div>
+ <div class="ak" id="ak-6"><div class="akt"><span class="akn">6</span><h3>עיכול</h3></div>
+  <p class="akdef">פירוק הפחמימות מתחיל בפה בעזרת <b>עמילאז רוקי</b>, וממשיך במעי הדק לפירוק מלא לחד־סוכרים. החד־סוכר העיקרי שנוצר הוא גלוקוז, העובר דרך <b>מערכת השער</b> לכבד.</p>
+  <div class="akex"><span class="akmine">הסבר נוסף של Claude · ממתין לאישור</span>
+   <dl class="lb"><dt>עמילאז רוקי</dt><dd>אנזים ברוק שמתחיל לפרק עמילן. השם בא מ"עמילן", והסיומת <b>־אז</b> מסמנת אנזים.</dd><dt>מערכת השער</dt><dd>כלי הדם שמובילים את מה שנספג במעי <b>ישר לכבד</b>, לפני ששאר הגוף מקבל אותו. כך הכבד הוא הראשון ש"מחליט" מה לעשות עם הגלוקוז.</dd></dl>
+   <div class="fig auto"><svg id="akSv6" viewBox="0 0 400 400" role="img" aria-label="מסלול הפחמימה מהפה לכבד"></svg></div></div></div>
+
+ <div class="ak" id="ak-9"><div class="akt"><span class="akn">9</span><h3>שימושי גלוקוז וגליקוגן</h3></div>
+  <p class="akdef">שימושי הגלוקוז העיקריים הם אספקת אנרגיה לרקמות, אגירה בכבד, אגירה בשריר והמרה לשומן. בכבד קיים מנגנון המאפשר שחרור גלוקוז חופשי אל הדם לשם ויסות רמת הסוכר. בשריר, הגליקוגן מיועד לצריכה מקומית של השריר בלבד.</p>
+  <div class="akex"><span class="akmine">הסבר נוסף של Claude · ממתין לאישור</span>
+   <p>אפשר לחשוב על הגליקוגן בכבד כעל <b>קופה משותפת</b> של כל הגוף: כשהסוכר בדם יורד, הכבד מפרק גליקוגן ומוציא גלוקוז לדם, וכך גם המוח מקבל. הגליקוגן בשריר הוא <b>ארנק פרטי</b>: השריר מפרק אותו לעצמו, והגלוקוז לא יוצא לדם.</p>
+   <div class="fig auto"><svg id="akSv9" viewBox="0 0 400 300" role="img" aria-label="גליקוגן בכבד מול גליקוגן בשריר"></svg></div></div></div>
+
+ <div class="ak" id="ak-10"><div class="akt"><span class="akn">10</span><h3>גלוקוניאוגנזה</h3></div>
+  <p class="akdef">תהליך של יצירת גלוקוז ממקורות שאינם פחמימות, המתרחש בעיקר בכבד במצבי צום או מאמץ ממושך. מקורות אפשריים: גליצרול, חומצות אמינו, וחומצות אורגניות שונות ממעגלי הפקת האנרגיה (כגון לקטט).</p>
+  <div class="akex"><span class="akmine">הסבר נוסף של Claude · ממתין לאישור</span>
+   <p>פירוק המילה: <b>גלוקו</b> (גלוקוז) + <b>ניאו</b> (חדש) + <b>גנזה</b> (יצירה), כלומר "יצירת גלוקוז חדש". כשמאגרי הגליקוגן בכבד נגמרים (אחרי 12–24 שעות צום), הכבד בונה גלוקוז מחומרים אחרים:</p>
+   <div class="fig auto"><svg id="akSv10" viewBox="0 0 400 260" role="img" aria-label="מקורות הגלוקוניאוגנזה"></svg></div>
+   <dl class="lb"><dt>גליצרול</dt><dd>חלק ממולקולת השומן.</dd><dt>חומצות אמינו</dt><dd>אבני הבניין של החלבונים.</dd><dt>לקטט</dt><dd>תוצר של נשימה בלי חמצן (אנאירובית), למשל בשריר במאמץ.</dd></dl></div></div>
 </div>
 <div class="lsec" id="s-hormones"><h2 class="lh"><span>5</span>הורמונים ורמת הסוכר</h2>
  <div class="seg2" id="hmSeg"><button data-k="0" class="on">שובע</button><button data-k="1">רעב</button><button data-k="2">מאמץ</button></div>
@@ -1538,6 +1651,30 @@ main button:not(.el2):not(.term):not(.mchip){min-width:44px}
  <div class="seg2" id="inSeg"><button data-k="0" class="on">תקין</button><button data-k="1">סוכרת 1</button><button data-k="2">סוכרת 2</button></div>
  <div class="fig" id="inFig" style="min-height:280px"><svg id="inSvg"></svg></div>
  <div class="cap" id="inCap"></div>
+ <div class="ak" id="ak-11"><div class="akt"><span class="akn">11</span><h3>אינסולין ונשאי גלוקוז</h3></div>
+  <p class="akdef">קישור של אינסולין לקולטן שעל ממברנת התא מפעיל מפל איתות, שמביא למעבר של <b>שלפוחיות</b> המכילות <b>נשאי גלוקוז</b> אל הממברנה ולהגברת קליטת הגלוקוז לתא. שם הנשא: <span class="m">GLUT4</span>. בסוכרת סוג 1 ישנו <b>חסר באינסולין</b>. בסוכרת סוג 2 ישנה <b>תנגודת</b> או תת־רגישות לאינסולין (ולעיתים גם ירידה בהפרשתו בהמשך).</p>
+  <div class="akex"><span class="akmine">הסבר נוסף של Claude · ממתין לאישור</span>
+   <dl class="lb"><dt>קולטן</dt><dd>"מנעול" על הממברנה. אינסולין הוא "המפתח" שמתאים לו.</dd><dt>מפל איתות</dt><dd>שרשרת של תגובות בתוך התא, כמו דומינו: המפתח במנעול מפיל את האבן הראשונה, והאחרונה מזיזה את השלפוחיות.</dd><dt>שלפוחית</dt><dd>"שקית" קטנה בתוך התא, שבה מחכים הנשאים.</dd><dt><span class="m">GLUT4</span></dt><dd>"דלת" שדרכה גלוקוז נכנס לתא. כל עוד היא בשלפוחית בתוך התא, היא לא עוזרת. רק כשהיא מגיעה לממברנה הגלוקוז נכנס.</dd><dt>תנגודת לאינסולין</dt><dd>יש מפתח, אבל המנעול "תקוע": האינסולין לא מצליח להפעיל את המנגנון.</dd></dl>
+   <div class="seg2 akseg" id="akS11"><button data-k="0" class="on">בלי אינסולין</button><button data-k="1">אינסולין נקשר</button><button data-k="2">סוכרת סוג 1</button><button data-k="3">סוכרת סוג 2</button></div>
+   <div class="fig auto"><svg id="akSv11" viewBox="0 0 400 300" role="img" aria-label="אינסולין, קולטן ונשאי GLUT4"></svg></div>
+   <p class="akcap" id="akC11"></p></div></div>
+
+ <div class="ak" id="ak-12"><div class="akt"><span class="akn">12</span><h3>הורמונים מעלי סוכר</h3></div>
+  <p class="akdef"><b>גלוקגון</b> פועל בעיקר בכבד (מעודד פירוק גליקוגן וגלוקוניאוגנזה). <b>אדרנלין</b> (אפינפרין) פועל בעיקר על שרירים (מגביר פירוק גליקוגן וגליקוליזה בשריר, מעכב אינסולין ומעודד גלוקגון). <b>הורמון גדילה</b> מעלה את רמת הסוכר בדם במנגנון מטבולי רחב, הנוגד את פעולת האינסולין.</p>
+  <div class="akex"><span class="akmine">הסבר נוסף של Claude · ממתין לאישור</span>
+   <div class="tbl"><table><thead><tr><th>הורמון</th><th>פועל בעיקר על</th><th>מה עושה (ולכן הסוכר בדם עולה ↑)</th></tr></thead><tbody>
+    <tr><th>גלוקגון</th><td>כבד</td><td>מפרק גליקוגן ובונה גלוקוז חדש (גלוקוניאוגנזה)</td></tr>
+    <tr><th>אדרנלין</th><td>שריר</td><td>מפרק גליקוגן בשריר ומשתמש בגלוקוז (גליקוליזה), מעכב אינסולין ומעודד גלוקגון</td></tr>
+    <tr><th>הורמון גדילה</th><td>כל הגוף</td><td>פועל הפוך מאינסולין</td></tr></tbody></table></div>
+   <h4 class="akh4">המילים שהכי קל לבלבל</h4>
+   <p>כל השמות בנויים משני חלקים: <b>על מה</b> (גליקוגן או גלוקוז) ו<b>מה קורה לו</b>. <b>־ליזה</b> = פירוק, <b>־גנזה</b> = יצירה.</p>
+   <div class="fig auto"><svg id="akSv12" viewBox="0 0 400 334" role="img" aria-label="גליקוגנזה, גליקוגנוליזה, גליקוליזה וגלוקוניאוגנזה"></svg></div></div></div>
+
+ <div class="ak" id="ak-13"><div class="akt"><span class="akn">13</span><h3>פיצוי במאמץ</h3></div>
+  <p class="akdef">בזמן מאמץ עולה מספר הקולטנים והרגישות שלהם, ומופעלים מסלולים לקליטת גלוקוז בשריר, כך שגם כמות קטנה של אינסולין מספיקה ("אפקט דמוי־אינסולין של המאמץ": <span class="m" dir="ltr">Insulin-like effect of exercise</span>).</p>
+  <div class="akex"><span class="akmine">הסבר נוסף של Claude · ממתין לאישור</span>
+   <p>הבעיה: במאמץ האינסולין <b>מעוכב</b> (אדרנלין מעכב אותו), אבל השריר הוא בדיוק זה שצריך עכשיו גלוקוז. הפתרון: השריר מוסיף מנעולים ורגישים יותר, וכך גם מעט מפתחות פותחים מספיק דלתות.</p>
+   <div class="fig auto"><svg id="akSv13" viewBox="0 0 400 260" role="img" aria-label="יותר קולטנים במאמץ"></svg></div></div></div>
 </div>
 <div class="lsec" id="s-energy"><h2 class="lh"><span>6</span>אספקת אנרגיה לתאים</h2>
  <p class="muted">לפי הסיכום משנים קודמות ("סיכום סוכרים").</p>
@@ -2145,7 +2282,7 @@ const beaker=(c,W,H)=>{c.fillStyle=isDark()?'rgba(60,120,220,.12)':'rgba(70,140,
   let o='';const P=[0,1,2,3,4,5].map(pos);for(let i=0;i<5;i++)o+=ln(...P[i],...P[i+1],'var(--ink)',3);
   const oO=[P[4][0]+(ring[0][0]-P[4][0])*e*1,P[4][1]-30+(ring[0][1]-P[4][1]+30)*e];o+=ln(...P[4],...oO,'var(--ink)',3);if(e>.95)o+=ln(...oO,...P[0],'var(--ink)',3);
   o+=atomS(...oO,'O',15);P.forEach((p,i)=>o+=atomS(p[0],p[1],'C',15)+tx(p[0],p[1]+(i===5?-22:30),'C'+(i+1),{s:11,c:'var(--mute)',w:500}));
-  if(e>.95){const up=ab==='b';o+=ln(P[0][0],P[0][1],P[0][0]+18,P[0][1]+(up?-40:40),'var(--ink)',3)+atomS(P[0][0]+22,P[0][1]+(up?-48:48),'O',12)+tx(P[0][0]+50,P[0][1]+(up?-44:54),'H',{s:14})+tx(W-20,30,ab==='a'?'α':'β',{a:'end',s:30,w:700,c:'var(--warm)'})}
+  if(e>.95){const up=ab==='b';o+=ln(P[0][0],P[0][1],P[0][0]+46,P[0][1]+(up?-40:40),'var(--ink)',3)+atomS(P[0][0]+52,P[0][1]+(up?-48:48),'O',12)+tx(P[0][0]+76,P[0][1]+(up?-43:53),'H',{s:15})+tx(P[0][0]+60,P[0][1]+(up?-72:80),up?'OH למעלה':'OH למטה',{s:13,c:'var(--warm)',w:700})+tx(W-20,H-18,ab==='a'?'α':'β',{a:'end',s:30,w:700,c:'var(--warm)'})}
   o+=tx(cx,28,e<.95?'גלוקוז – שרשרת של 6 פחמנים':'השרשרת נסגרה לטבעת · שתי אפשרויות ל־OH בעמדה 1',{s:15,c:'var(--head)'});s.innerHTML=o};
  const anim=()=>{t=Math.min(1,t+.015);draw();if(t<1&&actOf(el))raf=requestAnimationFrame(anim)};
  $('#rgGo').onclick=()=>{cancelAnimationFrame(raf);if(reduce){t=1;draw();return}t=0;anim()};$('#rgAB').onclick=e=>{const b=e.target.closest('button');if(!b)return;ab=b.dataset.k;$$('#rgAB button').forEach(x=>x.classList.toggle('on',x===b));if(t<1)t=1;draw()};watch(el,draw);
@@ -2188,12 +2325,12 @@ const beaker=(c,W,H)=>{c.fillStyle=isDark()?'rgba(60,120,220,.12)':'rgba(70,140,
  const ST=[{h:'אינסולין',hc:'var(--neg)',lvl:.78,dir:-1,on:['gs','gl'],cap:'<b>שובע · רמת סוכר גבוהה ← מופרש אינסולין</b> (תאי ביתא). מכניס גלוקוז לתאים, מזרז גליקוליזה ובניית גליקוגן (גליקוגנזיס), מעכב גלוקוניאוגנזה ופירוק גליקוגן. רמת הסוכר יורדת.'},
   {h:'גלוקגון',hc:'var(--pos)',lvl:.25,dir:1,on:['gy','gn'],cap:'<b>רעב · רמת סוכר נמוכה ← מופרש גלוקגון</b> (תאי אלפא). מזרז פירוק גליקוגן בכבד (גליקוגנוליזיס) וגלוקוניאוגנזה, מעכב גליקוליזה בכבד. רמת הסוכר עולה.'},
   {h:'אדרנלין',hc:'var(--warm)',lvl:.4,dir:1,on:['gy','gl'],cap:'<b>מאמץ ← אדרנלין</b>: פירוק גליקוגן בשריר, מעכב אינסולין ומזרז גלוקגון, מזרז גליקוליזה בשריר. ובמאמץ עולה מספר הקולטנים לאינסולין – די בכמות קטנה ("insulin-like effect of exercise").'}];
- const draw=()=>{const W=el.clientWidth,H=el.clientHeight;if(!W)return;const S=ST[k];let o='';const gx=W*.5,gy=H*.5;
+ const draw=()=>{const W=el.clientWidth,H=el.clientHeight;if(!W)return;const S=ST[k];let o='';const nar=W<520,gx=W*.5,gy=H*.5,nw=nar?112:140,nx=nar?W-nw/2-6:W*.85,ny=nar?H*.68:gy;
   const node=(x,y,t,c='var(--panel)')=>rr(x-70,y-24,140,48,24,c,'var(--line)',1.5)+tx(x,y+6,t,{s:16,c:'var(--head)'});
-  const L={gs:[gx,gy,gx,H*.16,'גליקוגנזיס'],gy:[gx,H*.16,gx,gy,'גליקוגנוליזיס'],gn:[W*.85,gy,gx,gy,'גלוקוניאוגנזה'],gl:[gx,gy,gx,H*.84,'גליקוליזה וקרבס']};
-  for(const key in L){const[x1,y1,x2,y2,lab]=L[key],on=S.on.includes(key);const off=key==='gs'?-26:key==='gy'?26:0;o+=arrow(x1+off+(key==='gn'?-72:0),y1+(key==='gs'||key==='gl'?(key==='gl'?26:-26):key==='gy'?26:0),x2+off+(key==='gn'?72:0),y2+(key==='gs'?28:key==='gy'?-26:key==='gl'?-26:0),on?'var(--warm)':'var(--line)',on?5:2.5);
+  const L={gs:[gx,gy,gx,H*.16,'גליקוגנזיס'],gy:[gx,H*.16,gx,gy,'גליקוגנוליזיס'],gn:[nx,ny,gx,gy,'גלוקוניאוגנזה'],gl:[gx,gy,gx,H*.84,'גליקוליזה וקרבס']};
+  for(const key in L){const[x1,y1,x2,y2,lab]=L[key],on=S.on.includes(key);if(nar&&key==='gn'){o+=arrow(nx-20,ny-30,gx+40,gy+26,on?'var(--warm)':'var(--line)',on?5:2.5)+tx(nx+nw/2,ny-46,lab,{a:'end',s:13,c:on?'var(--warm)':'var(--mute)'});continue}const off=key==='gs'?-26:key==='gy'?26:0;o+=arrow(x1+off+(key==='gn'?-nw/2-2:0),y1+(key==='gs'||key==='gl'?(key==='gl'?26:-26):key==='gy'?26:0),x2+off+(key==='gn'?72:0),y2+(key==='gs'?28:key==='gy'?-26:key==='gl'?-26:0),on?'var(--warm)':'var(--line)',on?5:2.5);
    o+=tx(x1===x2?x1+off+(off>0?12:-12):(x1+x2)/2,x1===x2?(y1+y2)/2:y1-14,lab,{a:x1===x2?(off>0?'start':'end'):'middle',s:13,c:on?'var(--warm)':'var(--mute)'})}
-  o+=node(gx,H*.16,'גליקוגן')+node(gx,gy,'גלוקוז','var(--warmbg)')+node(W*.85,gy,'חומרים לא סוכריים')+node(gx,H*.84,'CO₂ + H₂O');
+  o+=node(gx,H*.16,'גליקוגן')+node(gx,gy,'גלוקוז','var(--warmbg)')+(nar?rr(nx-nw/2,ny-30,nw,60,22,'var(--panel)','var(--line)',1.5)+tx(nx,ny-4,'חומרים',{s:15,c:'var(--head)'})+tx(nx,ny+16,'לא סוכריים',{s:15,c:'var(--head)'}):node(nx,gy,'חומרים לא סוכריים'))+node(gx,H*.84,'CO₂ + H₂O');
   const bx=W*.1,bh=H*.6,by=H*.2;o+=rr(bx-16,by,32,bh,16,'var(--panel)','var(--line)',1.5)+rr(bx-12,by+bh*(1-S.lvl),24,bh*S.lvl-4,12,'var(--warm)')+tx(bx,by-12,'סוכר בדם',{s:13})+tx(bx,by+bh*(1-S.lvl)-8,S.dir<0?'↓':'↑',{s:24,c:S.dir<0?'var(--neg)':'var(--pos)'});
   o+=rr(W*.68,H*.06,W*.28,40,20,S.hc)+tx(W*.82,H*.06+26,S.h,{s:16,c:'#fff',ns:1});s.innerHTML=o;$('#hmCap').innerHTML=S.cap};
  $('#hmSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;k=+b.dataset.k;$$('#hmSeg button').forEach(x=>x.classList.toggle('on',x===b));draw()};watch(el,draw);
@@ -2631,7 +2768,7 @@ const GCOL={1:'#2E7D6B',2:'#2E7D6B',3:'#2E7D6B',4:'#2E7D6B',5:'#2E7D6B',6:'#2E7D
   const isL=p=>p&&!p.classList.contains('meta')&&p.id!=='home'&&!p.id.startsWith('ref');
   const pg=pages[i].querySelector('.pager');const pv=isL(pages[i-1])?pages[i-1]:null,nx=isL(pages[i+1])?pages[i+1]:null;if(pg)pg.innerHTML=(pv?`<a class="pv" href="#${pv.id}">→ הקודם: ${name(pv.id)}</a>`:'')+(nx?`<a class="nx" href="#${nx.id}">הבא: ${name(nx.id)} ←</a>`:'');
   const c=links.find(a=>a.classList.contains('cur'));const sd=$('#side');if(c&&sd.scrollHeight>sd.clientHeight){setTimeout(()=>{const r=c.getBoundingClientRect(),R=sd.getBoundingClientRect();if(r.top<R.top+40||r.bottom>R.bottom-40)sd.scrollTop+=r.top-R.top-R.height/2},120)}
-  if(mob())setOpen(false);if(sec)setTimeout(()=>sec.scrollIntoView({block:'start'}),60);else window.scrollTo(0,0)};
+  if(mob())setOpen(false);if(sec){let moved=false;const mv=()=>moved=true;addEventListener('wheel',mv,{once:true,passive:true});addEventListener('touchstart',mv,{once:true,passive:true});setTimeout(()=>sec.scrollIntoView({block:'start',behavior:'instant'}),60);[350,900].forEach(t=>setTimeout(()=>{if(!moved)sec.scrollIntoView({block:'start',behavior:'instant'})},t))}else window.scrollTo(0,0)};
  addEventListener('hashchange',show);show()}
 </script>
 <script>
@@ -2793,6 +2930,262 @@ const GCOL={1:'#2E7D6B',2:'#2E7D6B',3:'#2E7D6B',4:'#2E7D6B',5:'#2E7D6B',6:'#2E7D
   g.insertAdjacentHTML('beforeend',`<div class="side" role="complementary" aria-label="הערות שוליים"><div class="note-wrap"><p class="margin-note">${n1}</p>${AR(0)}</div><div class="sticky"><span class="tape t-teal" aria-hidden="true"></span>לא לשכוח:<br>${st}</div><div class="note-wrap"><p class="margin-note red">${n2}</p>${AR(1)}</div>${DOOD[i%2]}</div>`)});
 }
 {const upd=()=>{setTimeout(()=>{const pg=document.querySelector('.page.act');const c=pg&&CH.find(x=>x.tp===pg.id);document.querySelectorAll('.tabs a').forEach(a=>a.classList.toggle('on',!!c&&+a.dataset.u===c.u))},40)};addEventListener('hashchange',upd);upd()}
+</script>
+<script>
+/* ===================== Answer-key definitions (sugars) — visuals ===================== */
+(()=>{
+const $=s=>document.querySelector(s);
+const T=(x,y,t,c='k-ink',a='middle',s=16,w=400)=>{if(/[\u0590-\u05FF]/.test(t))t='\u2067'+t+'\u2069';return `<text x="${x}" y="${y}" class="${c}" text-anchor="${a}" font-size="${s}" font-weight="${w}">${t}</text>`};
+const TL=(x,y,ls,c,a,s=16,w=400)=>ls.map((t,i)=>T(x,y+i*Math.round(s*1.3),t,c,a,s,w)).join('');
+const L=(x1,y1,x2,y2,c='k-line',sw=2,ex='')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="${c}" stroke-width="${sw}" ${ex}/>`;
+const AR=(x1,y1,x2,y2)=>L(x1,y1,x2,y2,'k-pen',2,'marker-end="url(#akArr)"');
+const ARR=(x1,y1,x2,y2)=>L(x1,y1,x2,y2,'k-red',2,'marker-end="url(#akArrR)"');
+const DEF=`<defs><marker id="akArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" class="k-penf"/></marker><marker id="akArrR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" class="k-redf"/></marker></defs>`;
+const box=(x,y,w,h,c='k-box')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="9" class="${c}"/>`;
+const g=(x,y,r=8,c='k-glc')=>`<circle cx="${x}" cy="${y}" r="${r}" class="${c}"/>`;
+const hex=(cx,cy,r=34,c='k-hex')=>`<polygon points="${[[0,-1],[.87,-.5],[.87,.5],[0,1],[-.87,.5],[-.87,-.5]].map(p=>(cx+p[0]*r)+','+(cy+p[1]*r)).join(' ')}" class="${c}"/>`;
+
+/* ---- 1: Fischer chains ---- */
+const SUG=[
+ {n:'גלוקוז',top:'CHO',r:[['H','OH'],['HO','H'],['H','OH'],['H','OH']],kind:'אלדהיד',cap:'גלוקוז: הקרבוניל (C=O) נמצא בקצה, על C1, ולכן זה <b>אלדהיד</b>. על שאר הפחמנים תלויות קבוצות הידרוקסיל.'},
+ {n:'גלקטוז',top:'CHO',r:[['H','OH'],['HO','H'],['HO','H'],['H','OH']],kind:'אלדהיד',diff:3,cap:'גלקטוז: גם הוא <b>אלדהיד</b>, בדיוק כמו גלוקוז. ההבדל היחיד הוא בשורה של C4 (מסומנת בצהוב): ה־OH עבר לצד השני. זה ה"סידור המרחבי" שבהגדרה.'},
+ {n:'פרוקטוז',top:'CH₂OH',k:true,r:[['HO','H'],['H','OH'],['H','OH']],kind:'קטון',cap:'פרוקטוז: הקרבוניל נמצא באמצע השרשרת, על C2, ולכן זה <b>קטון</b>. מספר האטומים זהה לגלוקוז, והסידור שונה.'}];
+function d1(i){const s=SUG[i],X=150,Y0=78,D=48;let o=DEF;const rows=[];
+ rows.push({c:s.top});if(s.k)rows.push({c:'C',ket:1});
+ s.r.forEach(p=>rows.push({c:'C',l:p[0],r:p[1]}));rows.push({c:'CH₂OH'});
+ o+=T(8,30,s.n,'k-head','start',22,700)+T(8,54,'('+s.kind+')','k-mute','start',16,400);
+ o+=L(X,Y0+10,X,Y0+(rows.length-1)*D-10,'k-line',2.5);
+ if(s.diff!=null){const y=Y0+s.diff*D;o+=`<rect x="${X-96}" y="${y-20}" width="192" height="36" rx="9" class="k-mark"/>`}
+ rows.forEach((w,j)=>{const y=Y0+j*D,isC=w.c==='C';
+  o+=`<rect x="${X-(isC?14:34)}" y="${y-16}" width="${isC?28:68}" height="28" rx="6" class="k-paper"/>`;
+  o+=T(X,y+6,w.c,'k-ink','middle',18,700);
+  o+=T(30,y+6,'C'+(j+1),'k-mute','middle',14,700);
+  if(w.l){o+=L(X-15,y,X-42,y);o+=T(X-46,y+6,w.l,w.l.includes('O')?'k-o':'k-ink','end',17,700)}
+  if(w.r){o+=L(X+15,y,X+42,y);o+=T(X+46,y+6,w.r,w.r.includes('O')?'k-o':'k-ink','start',17,700)}
+  if(w.ket){o+=L(X+15,y-3,X+40,y-3)+L(X+15,y+3,X+40,y+3);o+=T(X+46,y+7,'O','k-o','start',18,700)}});
+ const cy=Y0+(s.k?1:0)*D,cx=s.k?X+22:X;
+ o+=`<ellipse cx="${cx}" cy="${cy}" rx="${s.k?48:44}" ry="21" class="k-ring"/>`;
+ o+=AR(300,cy+28,cx+(s.k?52:48),cy+6);
+ o+=TL(396,cy+24,['קבוצת קרבוניל',s.k?'באמצע = קטון':'בקצה = אלדהיד'],'k-pen','end',16,700);
+ const hy=Y0+(s.k?4:2)*D;
+ o+=AR(300,hy+50,X+76,hy+10);o+=TL(396,hy+48,['קבוצת','הידרוקסיל (OH)'],'k-pen','end',16,700);
+ if(s.diff!=null){const y=Y0+s.diff*D;o+=ARR(320,y+70,X+100,y+6);o+=TL(396,y+92,['C4: ה־OH','בצד השני'],'k-red','end',16,700)}
+ $('#akSv1').innerHTML=o;$('#akC1').innerHTML=s.cap}
+
+/* ---- 2: alpha vs beta (Haworth) ---- */
+function ring(cx,cy,up,lbl){let o='';const P={C4:[-72,4],C5:[-42,-26],O:[28,-26],C1:[62,4],C2:[30,34],C3:[-40,34]};
+ const pts=['C4','C5','O','C1','C2','C3'].map(k=>[cx+P[k][0],cy+P[k][1]]);
+ o+=`<polygon points="${pts.map(p=>p.join(',')).join(' ')}" class="k-hex"/>`;
+ o+=L(pts[4][0],pts[4][1],pts[5][0],pts[5][1],'k-line',6);
+ o+=`<rect x="${cx+P.O[0]-11}" y="${cy+P.O[1]-12}" width="22" height="22" rx="6" class="k-paper"/>`+T(cx+P.O[0],cy+P.O[1]+6,'O','k-o','middle',18,700);
+ const c1=[cx+P.C1[0],cy+P.C1[1]];
+ o+=`<circle cx="${c1[0]}" cy="${c1[1]}" r="16" class="k-ring"/>`+T(c1[0]-22,c1[1]+6,'C1','k-mute','end',14,700);
+ if(up)o+=L(c1[0],c1[1]-16,c1[0],c1[1]-52,'k-o',3)+T(c1[0],c1[1]-58,'OH','k-o','middle',19,700)+L(c1[0],c1[1]+16,c1[0],c1[1]+38)+T(c1[0],c1[1]+56,'H','k-ink','middle',16,400);
+ else o+=L(c1[0],c1[1]+16,c1[0],c1[1]+52,'k-o',3)+T(c1[0],c1[1]+72,'OH','k-o','middle',19,700)+L(c1[0],c1[1]-16,c1[0],c1[1]-38)+T(c1[0],c1[1]-44,'H','k-ink','middle',16,400);
+ o+=T(cx-22,cy+12,'גלוקוז','k-mute','middle',14,700);
+ o+=T(cx-10,24,lbl,'k-head','middle',20,700);return o}
+function d2(){let o=DEF;o+=ring(100,116,false,'α אלפא')+ring(310,116,true,'β בטא');
+ o+=T(100,236,'OH למטה','k-pen','middle',17,700)+T(310,236,'OH למעלה','k-pen','middle',17,700);
+ o+=L(205,10,205,236,'k-dash',1.5,'stroke-dasharray="5 5"');
+ $('#akSv2').innerHTML=o}
+
+/* ---- 3: condensation ---- */
+function d3(){let o=DEF;
+ o+=T(200,22,'1. מכל סוכר יוצא חלק קטן','k-pen','middle',17,700);
+ o+=hex(52,82)+T(52,88,'גלוקוז','k-ink','middle',14,700)+hex(348,82)+T(348,88,'גלוקוז','k-ink','middle',14,700);
+ o+=L(82,82,116,82)+T(140,88,'OH','k-o','middle',19,700)+`<ellipse cx="140" cy="82" rx="26" ry="18" class="k-ring"/>`;
+ o+=L(318,82,284,82)+T(258,88,'HO','k-o','middle',19,700)+`<circle cx="249" cy="82" r="13" class="k-ring"/>`;
+ o+=AR(150,104,186,138)+AR(250,100,216,138);
+ o+=box(150,140,100,38,'k-mark')+T(200,166,'H₂O יוצא','k-red','middle',17,700);
+ o+=L(200,182,200,206,'k-line',2,'marker-end="url(#akArr)"');
+ o+=T(200,228,'2. החמצן שנשאר מחבר ביניהם','k-pen','middle',17,700);
+ o+=hex(100,290)+T(100,296,'גלוקוז','k-ink','middle',14,700)+hex(300,290)+T(300,296,'גלוקוז','k-ink','middle',14,700);
+ o+=L(130,290,184,290,'k-line',3)+L(216,290,270,290,'k-line',3)+T(200,297,'O','k-o','middle',20,700);
+ o+=`<circle cx="200" cy="290" r="17" class="k-ring"/>`;
+ o+=AR(200,352,200,312)+T(200,372,'קשר גליקוזידי','k-pen','middle',17,700);
+ $('#akSv3').innerHTML=o}
+
+/* ---- 4: polysaccharides ---- */
+function chain(x0,y,n,dx=18){let o='';for(let i=1;i<n;i++)o+=L(x0+(i-1)*dx,y,x0+i*dx,y,'k-line',1.8);for(let i=0;i<n;i++)o+=g(x0+i*dx,y,7);return o}
+const br=(bx,by,n,dir)=>{const ys=by+dir*26;return L(bx,by,bx+12,ys,'k-red',2.2)+chain(bx+12,ys,n)};
+function d4(){let o=DEF;
+ o+=T(396,26,'גליקוגן (בבעלי חיים)','k-head','end',19,700)+T(396,48,'הרבה ענפים','k-mute','end',15,400);
+ const Y=124;o+=chain(14,Y,21);
+ o+=br(50,Y,5,-1)+br(140,Y,6,1)+br(230,Y,5,-1)+br(302,Y,4,1)+br(86,Y-26,3,-1)+br(176,Y+26,3,1)+br(266,Y-26,3,-1);
+ o+=`<circle cx="140" cy="${Y}" r="13" class="k-ring"/>`;
+ o+=ARR(96,Y+70,134,Y+16)+T(14,Y+90,'ענף = קשר α1-6','k-red','start',16,700);
+ o+=AR(340,Y+64,330,Y+12)+T(396,Y+90,'שרשרת = קשר α1-4','k-pen','end',16,700);
+ const Y2=262;o+=T(396,Y2,'עמילן (בצמחים)','k-head','end',19,700)+T(396,Y2+22,'פחות ענפים','k-mute','end',15,400);
+ o+=T(14,Y2+52,'עמילוז: בלי ענפים','k-ink','start',15,700)+chain(14,Y2+70,21);
+ o+=T(14,Y2+108,'עמילופקטין: מעט ענפים','k-ink','start',15,700)+chain(14,Y2+126,21)+br(104,Y2+126,6,1)+br(266,Y2+126,4,1);
+ const Y3=440;o+=T(396,Y3,'צלולוז (דופן תא צמחי)','k-head','end',19,700)+T(396,Y3+22,'קשר β1-4: ישר, בלי ענפים','k-mute','end',15,400);
+ for(let r=0;r<3;r++){const y=Y3+50+r*26;o+=L(14,y,14+20*19,y,'k-line',1.8);for(let i=0;i<21;i++)o+=`<rect x="${14+i*19-6}" y="${y-6}" width="12" height="12" rx="2" class="k-glc" transform="rotate(${i%2?45:0} ${14+i*19} ${y})"/>`;
+  if(r<2)for(let i=1;i<21;i+=3)o+=L(14+i*19,y+8,14+i*19,y+18,'k-hb',2,'stroke-dasharray="2 3"');}
+ o+=TL(396,Y3+140,['- - - קשרי מימן בין השרשראות','השרשראות נצמדות ויוצרות סיב'],'k-pen','end',16,700);
+ $('#akSv4').innerHTML=o}
+
+/* ---- 6: digestion path ---- */
+function d6(){let o=DEF;const S=[['פה',['עמילאז רוקי','מתחיל לפרק עמילן'],'k-box'],['קיבה',[],'k-box'],['מעי דק',['פירוק מלא','לחד־סוכרים (גלוקוז)'],'k-box'],['מערכת השער',['כלי דם מהמעי','ישר לכבד'],'k-mark'],['כבד',['מחליט מה לעשות','עם הגלוקוז'],'k-box']];
+ S.forEach((s,i)=>{const y=10+i*82;o+=box(236,y,156,54,s[2])+T(314,y+34,s[0],'k-head','middle',19,700);
+  if(s[1].length)o+=TL(222,y+24,s[1],'k-ink','end',15,400);
+  if(i<4)o+=L(314,y+56,314,y+78,'k-line',2,'marker-end="url(#akArr)"')});
+ $('#akSv6').innerHTML=o}
+
+/* ---- 8: enzyme vs alpha/beta ---- */
+function d8(){let o=DEF;
+ const row=(y,beta)=>{let s=L(20,y,300,y,'k-line',1.8);for(let i=0;i<8;i++)s+=`<rect x="${20+i*40-9}" y="${y-9}" width="18" height="18" rx="3" class="k-glc" transform="rotate(${beta&&i%2?45:0} ${20+i*40} ${y})"/>`;return s};
+ o+=T(396,30,'עמילן','k-head','end',19,700)+T(396,52,'קשר α','k-mute','end',15,400)+row(96,false);
+ o+=`<circle cx="160" cy="56" r="18" class="k-enz"/>`+T(160,26,'אנזים','k-pen','middle',16,700)+ARR(160,76,160,88);
+ o+=T(396,102,'נחתך ✓','k-pen','end',17,700);
+ o+=T(396,160,'צלולוז','k-head','end',19,700)+T(396,182,'קשר β','k-mute','end',15,400)+row(226,true);
+ o+=`<circle cx="160" cy="186" r="18" class="k-enz"/>`+T(194,196,'×','k-red','middle',30,700);
+ o+=T(396,232,'לא נחתך','k-red','end',17,700);
+ o+=T(200,276,'הצלולוז ממשיך שלם עד המעי הגס','k-mute','middle',16,400);
+ $('#akSv8').innerHTML=o}
+
+/* ---- 9: liver vs muscle ---- */
+const gran=(cx,cy)=>[[0,0],[-11,-7],[11,-7],[-15,7],[15,7],[0,14],[0,-14]].map(p=>g(cx+p[0],cy+p[1],6)).join('');
+function d9(){let o=DEF;
+ const part=(x,name,sub)=>box(x,14,180,140)+T(x+90,42,name,'k-head','middle',20,700)+T(x+90,64,sub,'k-mute','middle',14,400)+gran(x+44,104)+T(x+44,142,'גליקוגן','k-ink','middle',14,700)+AR(x+66,104,x+112,104)+g(x+130,104,9)+T(x+130,132,'גלוקוז','k-ink','middle',14,700);
+ o+=part(210,'כבד','קופה משותפת')+part(10,'שריר','ארנק פרטי');
+ o+=box(10,232,380,56,'k-blood')+T(200,266,'דם: לכל הגוף ולמוח','k-head','middle',18,700);
+ o+=AR(340,142,340,226);
+ o+=L(140,142,140,206,'k-red',2,'stroke-dasharray="4 4"')+T(140,226,'×','k-red','middle',28,700)+T(160,196,'לא יוצא לדם','k-red','start',15,700);
+ $('#akSv9').innerHTML=o}
+
+/* ---- 10: gluconeogenesis ---- */
+function d10(){let o=DEF;['גליצרול','חומצות אמינו','לקטט'].forEach((s,i)=>{const y=14+i*72;o+=box(262,y,132,46)+T(328,y+29,s,'k-ink','middle',16,700);o+=AR(258,y+23,212,118)});
+ o+=box(96,88,114,62,'k-mark')+T(153,116,'כבד','k-head','middle',19,700)+T(153,138,'צום / מאמץ','k-mute','middle',13,400);
+ o+=AR(92,119,52,119)+g(32,119,12)+T(32,154,'גלוקוז','k-ink','middle',15,700)+T(32,174,'חדש','k-pen','middle',15,700);
+ o+=T(200,246,'חומרים שאינם סוכר ← גלוקוז','k-pen','middle',17,700);
+ $('#akSv10').innerHTML=o}
+
+/* ---- 11: insulin / GLUT4 ---- */
+const IC=['בלי אינסולין: הנשאים (GLUT4) מחכים בשלפוחיות בתוך התא. כמעט אין דלתות בממברנה, ורק מעט גלוקוז נכנס.','אינסולין נקשר לקולטן ← מפל איתות ← השלפוחיות עוברות לממברנה ← הרבה גלוקוז נכנס לתא, ורמת הסוכר בדם יורדת.','סוכרת סוג 1: אין אינסולין, ולכן אף אחד לא מפעיל את הקולטן. הנשאים נשארים בפנים, והגלוקוז נשאר בדם.','סוכרת סוג 2: יש אינסולין והוא נקשר, אבל התא לא מגיב (תנגודת). האיתות לא עובר, הנשאים נשארים בפנים, והגלוקוז נשאר בדם.'];
+function d11(st){let o=DEF;const M=140,RX=70;
+ o+=T(396,24,'דם (מחוץ לתא)','k-mute','end',15,700)+T(396,M+40,'בתוך התא','k-mute','end',15,700);
+ o+=`<rect x="0" y="${M-9}" width="400" height="18" class="k-mem"/>`+T(396,M-16,'ממברנה','k-mute','end',14,700);
+ const inside=st===1;[[160,60],[200,96],[240,50],[290,88],[330,56],[130,104],[360,104]].forEach((p,i)=>{if(!(inside&&i%2===0))o+=g(p[0],p[1])});
+ o+=`<path d="M${RX-10},${M+9} V${M-32} M${RX+10},${M+9} V${M-32} M${RX-10},${M-32} l-10,-18 M${RX+10},${M-32} l10,-18" class="k-rec" fill="none" stroke-width="6" stroke-linecap="round"/>`;
+ o+=T(RX,M+36,'קולטן','k-ink','middle',15,700);
+ if(st===1||st===3)o+=`<circle cx="${RX}" cy="${M-60}" r="12" class="k-ins"/>`+T(RX,M-82,'אינסולין','k-pen','middle',15,700);
+ else o+=T(RX,M-82,st===2?'אין אינסולין':'','k-red','middle',15,700);
+ const gl=(x,y)=>`<rect x="${x-10}" y="${y-15}" width="20" height="30" rx="4" class="k-glut"/>`+L(x,y-13,x,y+13,'k-paper',3);
+ if(st===1){o+=`<path d="M${RX+6},${M+48} q50,40 110,44 t80,-30" fill="none" class="k-pen" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#akArr)"/>`+T(150,M+118,'מפל איתות','k-pen','middle',15,700);
+  [240,300,360].forEach(x=>{o+=gl(x,M);o+=g(x,M+46);o+=AR(x,M-40,x,M+30)});o+=T(300,M-56,'GLUT4 בממברנה','k-pen','middle',16,700)}
+ else{if(st===3)o+=`<path d="M${RX+6},${M+48} q30,22 64,26" fill="none" class="k-pen" stroke-width="2" stroke-dasharray="6 5"/>`+T(150,M+82,'×','k-red','middle',28,700)+T(150,M+108,'האיתות לא עובר','k-red','middle',14,700);
+  [[260,M+92],[340,M+84]].forEach(p=>{o+=`<circle cx="${p[0]}" cy="${p[1]}" r="32" class="k-ves"/>`+gl(p[0]-11,p[1])+gl(p[0]+11,p[1])});o+=T(300,M+146,'שלפוחיות עם GLUT4','k-pen','middle',15,700);o+=g(200,M+60)}
+ $('#akSv11').innerHTML=o;$('#akC11').textContent=IC[st]}
+
+/* ---- 12: word map ---- */
+function d12(){let o=DEF;
+ o+=box(140,134,120,56,'k-mark')+T(200,168,'גלוקוז','k-head','middle',20,700);
+ o+=box(270,10,124,56)+T(332,44,'גליקוגן','k-head','middle',19,700);
+ o+=box(6,10,124,56)+TL(68,33,['חומרים','לא סוכריים'],'k-ink','middle',15,700);
+ o+=box(140,272,120,52)+T(200,304,'אנרגיה','k-head','middle',19,700);
+ o+=AR(244,132,300,70)+TL(394,96,['גליקוגנזה','= בניית גליקוגן'],'k-pen','end',15,700);
+ o+=ARR(346,70,262,150);o+=TL(394,160,['גליקוגנוליזה','= פירוק גליקוגן'],'k-red','end',15,700);
+ o+=AR(100,70,156,130)+TL(6,96,['גלוקוניאוגנזה','= גלוקוז חדש'],'k-pen','start',15,700);
+ o+=ARR(200,194,200,266)+TL(214,222,['גליקוליזה','= פירוק גלוקוז'],'k-red','start',15,700);
+ $('#akSv12').innerHTML=o}
+
+/* ---- 13: receptors rest vs exercise ---- */
+function cell13(x0,n,lbl,sub){let o='';const M=120;o+=`<rect x="${x0}" y="${M-7}" width="186" height="14" class="k-mem"/>`;
+ for(let i=0;i<n;i++){const x=x0+18+i*(150/Math.max(1,n-1));o+=`<path d="M${x-5},${M+7} V${M-20} M${x+5},${M+7} V${M-20} M${x-5},${M-20} l-6,-10 M${x+5},${M-20} l6,-10" class="k-rec" fill="none" stroke-width="3.5" stroke-linecap="round"/>`}
+ const fill=n>3?5:1;for(let i=0;i<fill;i++)o+=g(x0+28+i*32,M+44);
+ o+=`<circle cx="${x0+50}" cy="${M-50}" r="9" class="k-ins"/><circle cx="${x0+136}" cy="${M-50}" r="9" class="k-ins"/>`;
+ o+=T(x0+93,26,lbl,'k-head','middle',19,700)+T(x0+93,48,sub,'k-mute','middle',14,400);
+ o+=T(x0+93,M+86,n>3?'הרבה גלוקוז נכנס':'מעט גלוקוז נכנס',n>3?'k-pen':'k-mute','middle',15,700);return o}
+function d13(){let o=DEF;o+=cell13(210,2,'מנוחה','מעט קולטנים')+cell13(4,6,'מאמץ','יותר קולטנים');
+ o+=T(200,246,'● אינסולין: אותה כמות קטנה בשניהם','k-pen','middle',15,700);
+ $('#akSv13').innerHTML=o}
+
+function seg(id,f){const s=$(id);if(!s)return;s.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.classList.contains('on')));s.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;s.querySelectorAll('button').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});f(+b.dataset.k)})}
+function init(){if(!$('#akSv1'))return;
+ d1(0);d2();d3();d4();d6();d8();d9();d10();d11(0);d12();d13();
+ seg('#akS1',d1);seg('#akS11',d11)}
+init();
+})();
+</script>
+<script>
+/* ===================== "מה רואים כאן?" — a short plain explanation beside every visual ===================== */
+(()=>{
+const SEE={
+stC:'שלוש קופסאות, ובכל אחת אותו חומר במצב אחר. כל עיגול הוא חלקיק אחד (אטום או מולקולה). במוצק החלקיקים צפופים ומסודרים בשורות. בנוזל הם צפופים, אבל מתגלגלים זה ליד זה. בגז הם רחוקים זה מזה ועפים לכל כיוון. הכפתורים מראים כל מצב לבד.',
+clTreeSvg:'זה עץ מיון: מלמעלה, "חומר", מתפצלים למטה לסוגים מדויקים יותר ויותר. כל קופסה היא סוג של חומר, והשורה הקטנה מתחתיה מסבירה אותו. לוחצים על קופסה, והתמונה שלידה מראה איך החלקיקים של הסוג הזה נראים.',
+clBoxSvg:'כאן רואים בהגדלה את החלקיקים של הסוג שבחרתי בעץ. כל כדור הוא אטום, וכדורים שמחוברים זה לזה הם מולקולה אחת. המשפט מתחת לתמונה אומר מה בחרתי ומה רואים.',
+fmSvg:'התמונה מציירת את מה שכתוב בנוסחה שבחרתי. כל ריבוע הוא מולקולה אחת, והכדורים בתוכו הם האטומים שלה. המספר הגדול שלפני הנוסחה אומר כמה ריבועים יש. המספרים הקטנים למטה אומרים כמה אטומים מכל סוג יש בכל ריבוע.',
+balRow:'למעלה רואים את התגובה. החיצים ▲▼ משנים את המספר שלפני כל חומר. למטה יש זוג עמודות לכל יסוד: הכחולה סופרת כמה אטומים יש לפני התגובה (מגיבים), והאדומה סופרת כמה יש אחריה (תוצרים). כשכל זוג עמודות באותו גובה, התגובה מאוזנת.',
+atSvg:'ציור של אטום. העיגול האדום באמצע הוא הגרעין, והמספר עליו הוא כמה פרוטונים (p⁺) יש בו. הנקודות הכחולות מסביב הן האלקטרונים (e⁻). למעלה כתוב שם היסוד וכמה אלקטרונים יש לו.',
+bdSvg:'הנקודה הכחולה היא אלקטרון. הציור מראה מה קורה לאלקטרונים בין שני אטומים, והמשפט למטה אומר איזה קשר מוצג עכשיו. בקשר יוני האלקטרון עובר מאטום אחד לשני, ולכן אחד נהיה חיובי (+) והשני שלילי (−).',
+ioSvg:'סרטון בצעדים. לכל אטום יש גרעין (העיגול הצבעוני עם מספר הפרוטונים) ואלקטרונים (נקודות כחולות) מסביב. לוחצים "הפעלה" או על החיצים, ורואים את האלקטרונים עוברים מהמתכת לאל־מתכת. המשפט מתחת מסביר כל צעד.',
+fbSvg:'כל מלבן הוא יון אחד, וכל סימן + או − עליו הוא מטען אחד. בוחרים טורים, והתמונה מוסיפה יונים עד שמספר הפלוסים שווה למספר המינוסים. השורה למעלה סוכמת את המטענים. כשיוצא 0, זו הנוסחה הנכונה.',
+dsC:'מלח בתוך מים, בהגדלה. העיגולים עם + הם יוני נתרן, והעיגולים עם − הם יוני כלור. בהתחלה הם צמודים זה לזה בסריג מסודר. כשהמלח מתמוסס, המים מושכים אותם החוצה אחד אחד, עד שהם מפוזרים בכל הכוס.',
+cvSvg:'סרטון בצעדים של שני אטומים שמתקרבים. בכל אטום יש גרעין (עיגול עם המטען שלו) ואלקטרון (נקודה כחולה). בסוף שני האלקטרונים יושבים באמצע, בין שני הגרעינים. הזוג הזה הוא הקשר הקוולנטי: האטומים חולקים אותו.',
+mbSvg:'שני אטומים: העיגולים הירוקים הם הגרעינים, והענן המקווקו מקיף את שניהם. הנקודות הכחולות שבאמצע הן האלקטרונים שהם חולקים. זוג אחד הוא קשר יחיד, שני זוגות קשר כפול, ושלושה זוגות קשר משולש. בוחרים קשר בכפתורים.',
+cOpts:'ארבע הדרכים שבהן פחמן יכול להתחבר. הכדור הכהה הוא הפחמן (C), וכל קו שיוצא ממנו הוא קשר: קו אחד הוא קשר יחיד, שני קווים צמודים הם קשר כפול, ושלושה הם קשר משולש. בכל ציור יש בדיוק 4 קווים, כי לפחמן יש תמיד 4 קשרים.',
+sfSvg:'נוסחת מבנה. כל כדור הוא אטום (C = פחמן, H = מימן), וכל קו הוא קשר. שני קווים צמודים הם קשר כפול. אפשר לבדוק: מכל C יוצאים 4 קווים, ומכל H יוצא קו אחד.',
+mtC:'החלקיקים של סוג החומר שבחרתי בכפתורים, בהגדלה. בכל סוג החלקיקים מסודרים אחרת. למשל, בחומר יוני הפלוסים והמינוסים מסודרים לסירוגין, כמו לוח שחמט.',
+slC:'כוס עם שני נוזלים, וכל צורה קטנה היא מולקולה אחת. בוחרים זוג בכפתורים ורואים אם המולקולות מתערבבות (מסיס) או נשארות בשכבות נפרדות (לא מסיס).',
+plSvg:'מולקולה של שני אטומים, H ו־Cl. שתי הנקודות הכחולות הן זוג האלקטרונים שהם חולקים. הנקודות קרובות יותר ל־Cl, כי הוא מושך חזק יותר. לכן ליד Cl כתוב δ− (קצת שלילי) וליד H כתוב δ+ (קצת חיובי). הענן הכחול מראה איפה האלקטרונים נמצאים רוב הזמן.',
+pmSvg:'המולקולה שבחרתי בכפתורים. החצים הירוקים מראים לאן כל קשר מושך את האלקטרונים. אם החצים מבטלים זה את זה, המולקולה לא קוטבית. אם נשאר חץ, המולקולה קוטבית, וכך כתוב למעלה.',
+hgSvg:'גרף עמודות. כל עמודה היא הלוגן אחד (F₂, Cl₂, Br₂, I₂), והגובה שלה הוא טמפרטורת הרתיחה שלו. הקו המקווקו מסמן 0°. ככל שהמולקולה גדולה יותר (הכדורים למטה), העמודה גבוהה יותר: צריך יותר חום כדי להרתיח אותה.',
+vdC:'כל אליפסה היא מולקולה, עם צד קצת חיובי (δ+) וצד קצת שלילי (δ−). הקווים המנוקדים מראים את המשיכה בין הפלוס של מולקולה אחת למינוס של השכנה שלה, כמו מגנטים קטנים. בכפתורים בוחרים מה לשנות, ורואים אם המשיכה מתחזקת.',
+hbC:'מולקולות HF: F הוא הכדור הירוק, ו־H הוא הכדור הלבן הקטן. הקו השחור הוא הקשר בתוך כל מולקולה. הקו המקווקו האפור הוא קשר המימן: ה־H של מולקולה אחת נמשך אל ה־F של המולקולה השכנה.',
+isoSvg:'שתי מולקולות עם אותם אטומים בדיוק (C₂H₆O), אבל בסידור שונה. בכהל ה־O (האדום) נמצא בקצה ומחובר ל־H, ולכן נוצרים קשרי מימן והוא נוזל. באתר ה־O נמצא באמצע ואין עליו H, ולכן הוא גז.',
+wdC:'כוס מים בהגדלה. כל מולקולת מים היא כדור אדום (O) עם שני כדורים קטנים (H). מדי פעם מולקולה מתפרקת ל־H⁺ ול־OH⁻. השורה למעלה סופרת כמה זוגות מפורקים יש עכשיו. תמיד יש מהם אותה כמות.',
+acC:'כוס עם חומצה במים, בהגדלה. כשהחומצה מתפרקת, יוצאים ממנה יוני H⁺ שמסתובבים בין מולקולות המים. ככל שיש יותר H⁺, התמיסה חומצית יותר.',
+rcSvg:'המבנה של חומצה קרבוקסילית. C הוא הפחמן, ה־O האדומים הם החמצנים, ו־H הוא המימן. R מסמן "כל השאר": החלק של המולקולה שמחובר לפחמן. בצורה המיוננת ה־H הזה עוזב, ועל החמצן נשאר מטען −.',
+bsSvg:'בסיס שמתפרק במים. K (הכדור הסגול) מתנתק מקבוצת ה־OH (O אדום ו־H לבן). אחרי הפירוק יש ל־K מטען +, ול־OH יש מטען −. ה־OH⁻ הזה הוא מה שהופך את התמיסה לבסיסית.',
+phReset:'הדמיה. למטה יש סולם צבעוני מ־0 עד 14, ועליו לימון, מים טהורים וסבון. גוררים את המחוון, והכוס מראה כמה יוני H⁺ (אדומים) ו־OH⁻ (כחולים) יש בתמיסה. כל צעד אחד בסולם הוא פי 10 יוני H⁺.',
+ntReset:'הדמיה. בכוס יש חומצה, כלומר יוני H⁺. מזיזים את המחוון כדי להוסיף בסיס, כלומר OH⁻. כל H⁺ ו־OH⁻ שנפגשים הופכים למולקולת מים. המטרה: למצוא כמה OH⁻ צריך כדי שלא יישאר אף H⁺.',
+anSvg:'פרח שצבע העלים שלו תלוי בחומציות. הצבע בא מאנתוציאנין, חומר טבעי שמשנה צבע לפי ה־pH. משנים את החומציות ורואים איך הצבע משתנה.',
+cvvSvg:'סרטון בצעדים: למעלה יורד גשם, ומתחת יש אדמה וסלע. לוחצים "הפעלה" ורואים איך מי הגשם נהיים חומציים, ממיסים את הסלע ויוצרים מערה ונטיפים. המשוואה בכל צעד מסבירה מה קורה.',
+rgSvg:'כל כדור כהה הוא פחמן (C), והמספר לידו הוא המקום שלו בשרשרת (C1 עד C6). הכדור האדום הוא חמצן (O). לוחצים "השרשרת נסגרת לטבעת" ורואים את השרשרת מתקפלת ומתחברת דרך החמצן. α ו־β קובעים אם ה־OH שעל C1 יהיה למטה או למעלה.',
+dsSvg2:'כל צורה היא חד־סוכר אחד: משושה הוא גלוקוז או גלקטוז, ומחומש הוא פרוקטוז. הכדור האדום באמצע הוא החמצן שמחבר ביניהם, וזה הקשר הגליקוזידי. הכדור האדום הקטן מתחת הוא מולקולת המים שיצאה כשהם התחברו. בוחרים דו־סוכר בכפתורים.',
+poSvg:'כל עיגול הוא מולקולת גלוקוז אחת. שרשרת היא הרבה גלוקוזים מחוברים בשורה, כמו חרוזים על חוט. השורה הארוכה למטה היא השרשרת הראשית. כל "ענף" שיוצא ממנה הוא הסתעפות: שרשרת קטנה שמתחברת מהצד (בקשר α1-6). בגליקוגן יש הרבה ענפים, בעמילן פחות, ובצלולוז אין ענפים בכלל, רק שרשראות ישרות שנצמדות זו לזו. בוחרים בכפתורים.',
+srcSvg:'שתי קופסאות של מקורות פחמימה. באחת מקורות מומלצים (דגנים מלאים, קטניות, ירקות ופירות שלמים), ובשנייה מקורות פחות מומלצים (סוכרים מוספים וקמח לבן).',
+fbrSvg:'תרשים עץ: למעלה "סיבים תזונתיים", ומתחת שני הסוגים שלהם. בכל קופסה כתוב איפה הסיבים מתעכלים, אם הם מסיסים ומה הם עושים בגוף.',
+dgSvg:'סרטון בצעדים של הדרך שפחמימה עוברת בגוף: 1 פה, 2 קיבה ומעי, 3 כבד, 4 דם ורקמות. המשושים הקטנים הם יחידות סוכר. בכל צעד רואים את השרשרת מתפרקת לחתיכות קטנות יותר. לוחצים "הפעלה" או על החיצים.',
+hmSvg:'מפה של הדרכים של הגלוקוז. כל קופסה היא חומר (גליקוגן, גלוקוז, חומרים לא סוכריים, CO₂ + H₂O), וכל חץ הוא תהליך, עם השם שלו לידו. חץ עבה ובולט הוא התהליך שעובד עכשיו. בוחרים שובע, רעב או מאמץ, ורואים איזה הורמון מופרש (בקופסה הכחולה למעלה) ומה קורה לסוכר בדם (במדחום שבצד).',
+inSvg:'הפס הכתום הוא הממברנה של התא: מעליה הדם, ומתחתיה פנים התא. העיגולים הירוקים הקטנים הם גלוקוז, המשולשים הכחולים הם אינסולין, והמלבנים הירוקים בממברנה הם הדלתות שדרכן גלוקוז נכנס. בוחרים תקין, סוכרת 1 או סוכרת 2, ובודקים כמה גלוקוז מצליח להיכנס.',
+enSvg:'סרטון בצעדים של מה שקורה לגלוקוז בתוך התא. הקופסה העליונה היא הציטופלסמה (הנוזל של התא), והתחתונה היא המיטוכונדריה. רואים את הגלוקוז מתפרק לחלקים קטנים יותר, ובסוף נוצר ATP, כלומר אנרגיה. הכפתורים למעלה מחליפים בין "יש חמצן" ל"אין חמצן".',
+mixSvg:'תרשים. למעלה שלושה סוגי מזון: חלבונים, סוכרים ושומנים. כל אחד מתפרק ליחידות קטנות (בשורה השנייה), וכל הדרכים נפגשות באותה תחנה: Acetyl-CoA. משם הכול ממשיך למיטוכונדריה ונהיה ATP.',
+hierSvg:'שורה של עיגולים מהקטן לגדול: אטום ← מולקולה ← מקרומולקולה ← תא ← רקמה ← איבר ← מערכת ← אורגניזם. כל שלב בנוי מהרבה יחידות של השלב שלפניו.',
+szSvg:'סרגל גדלים. כל שנתה בסרגל גדולה פי 10 מהקודמת (0.1, 1, 10, 100 מיקרומטר). בוחרים משהו בכפתורים, והעיגול מראה כמה הוא גדול ואיפה הוא נמצא על הסרגל.',
+mmSvg:'בוחרים מקרומולקולה בכפתורים, והתמונה מראה ממה היא בנויה. כל צורה קטנה היא יחידה אחת (למשל גלוקוז), והקווים מחברים את היחידות לשרשרת ארוכה.',
+wpSvg:'מולקולת מים. O הוא החמצן (האדום), ושני ה־H הם המימנים. ליד החמצן כתוב (−) וליד המימנים (+): צד אחד של המים קצת שלילי והצד השני קצת חיובי. לכן המים הם מולקולה קוטבית.',
+mbrSvg:'חתך של ממברנת התא, כאילו חתכנו אותה בסכין. כל "סיכה" היא פוספוליפיד: העיגול הכחול הוא הראש, שאוהב מים, והקווים הירוקים הם הזנבות, ששונאים מים. הסיכות מסודרות בשתי שכבות: ראשים כלפי חוץ, זנבות פנימה. בין השכבות יש חלבונים (סגול וורוד), כולסטרול (צהוב) ושרשראות סוכר (ירוק). הכפתורים מדגישים כל חלק.',
+ogSvg:'ציור של תא. כל צורה צבעונית בתוכו היא אברון, מעין "איבר" קטן עם תפקיד משלו. לוחצים על אברון, ומופיעים השם שלו ומה הוא עושה.',
+pt:'כל ריבוע הוא יסוד אחד. האותיות הגדולות הן הסמל שלו (למשל Na), והמספר הוא המספר האטומי, כלומר כמה פרוטונים יש לו. הצבע מראה לאיזו קבוצה היסוד שייך (המקרא מתחת לטבלה). כל שורה היא מחזור וכל עמודה היא קבוצה. לוחצים על ריבוע כדי לראות פרטים.',
+/* answer-key figures */
+akSv1:'שרשרת של סוכר, מצוירת מלמעלה למטה. כל C הוא פחמן, והמספרים בצד (C1 עד C6) הם המקום שלו בשרשרת. מכל פחמן יוצאים "ידיים" לצדדים, ועליהן H או OH. העיגול המקווקו מסמן את קבוצת הקרבוניל, והחצים מצביעים על השמות. בוחרים סוכר בכפתורים ומשווים.',
+akSv2:'אותה טבעת של גלוקוז, פעמיים. המשושה הוא הטבעת, והקו העבה מסמן את הצד שקרוב אליי. העיגול המקווקו מסמן את C1. ההבדל היחיד בין שתי הצורות הוא לאן פונה ה־OH האדום שעל C1: למטה או למעלה.',
+akSv3:'שני משושים, וכל משושה הוא חד־סוכר אחד. למעלה הם עוד נפרדים, והעיגולים המקווקוים מסמנים את החלקים שיוצאים מהם. באמצע החלקים מתחברים ל־H₂O. למטה החמצן שנשאר מחבר בין שני המשושים.',
+akSv4:'כל עיגול צהוב הוא מולקולת גלוקוז אחת, וכל קו בין עיגולים הוא קשר. שרשרת היא הרבה גלוקוזים מחוברים בשורה, כמו חרוזים על חוט. הקווים האדומים הם המקומות שבהם יוצא ענף. בצלולוז כל חוליה מצוירת הפוכה לקודמת (ריבוע ויהלום לסירוגין), והקווים המקווקוים הכחולים הם קשרי המימן שמדביקים את השרשראות זו לזו.',
+akSv6:'המסלול של הפחמימה, מלמעלה למטה. כל קופסה היא מקום בגוף, והחצים מראים לאן ממשיכים. ליד כל קופסה כתוב מה קורה שם.',
+akSv8:'כל ריבוע או יהלום הוא גלוקוז אחד בשרשרת. העיגול הוורוד הוא אנזים, כמו מספריים. בשורה העליונה (עמילן, קשר α) האנזים מצליח לחתוך. בשורה התחתונה (צלולוז, קשר β) הוא לא מצליח.',
+akSv9:'שתי קופסאות: שריר וכבד. בכל אחת יש גליקוגן (חבילה של עיגולים) שמתפרק לגלוקוז (עיגול אחד). הקופסה האדומה למטה היא הדם. מהכבד יש חץ אל הדם. מהשריר החץ מקווקו וחסום ב־×.',
+akSv10:'שלושת החומרים מימין נכנסים לכבד (הקופסה הצהובה), והכבד הופך אותם לגלוקוז חדש (העיגול משמאל).',
+akSv11:'הפס הכתום הוא הממברנה: מעליה הדם עם גלוקוז (עיגולים צהובים), ומתחתיה פנים התא. ה־Y הסגול הוא הקולטן, העיגול הירוק הוא אינסולין, והמלבנים הכחולים הם הנשאים GLUT4. העיגולים המקווקוים הם השלפוחיות. בוחרים מצב בכפתורים ומשווים.',
+akSv12:'מפה של ארבע המילים. כל קופסה היא חומר, וכל חץ הוא תהליך, עם השם שלו לידו. חצים כחולים בונים משהו, וחצים אדומים מפרקים משהו.',
+akSv13:'שתי פיסות ממברנה (הפס הכתום). כל Y סגול הוא קולטן, והעיגולים הירוקים הם אינסולין: אותה כמות בשני הצדדים. העיגולים הצהובים מתחת הם הגלוקוז שנכנס.'
+};
+function place(id,txt){let el=id==='pt'?document.getElementById('ptS'):document.getElementById(id);if(!el)return;
+ let c=el.closest('.player,.sim')||el.closest('.fig')||el;
+ if(id==='pt')c=el;
+ const lsec=c.closest('.lsec,.ak,.wrap');
+ while(c.parentElement&&c.parentElement!==lsec&&!c.parentElement.classList.contains('akex')&&!c.parentElement.classList.contains('sub')&&c.parentElement.children.length<3&&!c.parentElement.matches('.two,.grid2,.grid3'))c=c.parentElement;
+ const pr=c.previousElementSibling;
+ if(pr&&!pr.matches('h2,h3,h4,p,.see,.rule,.warn,dl')&&pr.querySelector('button')&&!pr.closest('.ak'))c=pr;
+ if(pr&&pr.matches('.akseg'))c=pr;
+ if(c.previousElementSibling&&c.previousElementSibling.classList.contains('see'))return;
+ const p=document.createElement('p');p.className='see';
+ p.innerHTML='<b>מה רואים כאן?</b> '+txt+' <span class="seemine">הסבר של Claude · ממתין לאישור</span>';
+ c.parentElement.insertBefore(p,c)}
+function init(){for(const k in SEE)place(k,SEE[k])}
+init();
+})();
 </script>
 <script>
 "use strict";
